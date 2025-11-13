@@ -1,0 +1,3850 @@
+<style>
+  .c-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  .c-header {
+    margin-bottom: 40px;
+  }
+
+  .c-header h1 {
+    font-size: 56px;
+    font-weight: 600;
+    margin-bottom: 0;
+    color: #000;
+  }
+
+  .c-header p {
+    color: #666;
+    font-size: 24px;
+    line-height: 32px;
+    margin-top: 0px;
+  }
+
+  .search-c-container {
+    margin-bottom: 40px;
+  }
+
+  .search-box {
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    background: white;
+    font-size: 24px;
+    outline: none;
+    background-image: url("/content/dam/channel/wcms/kz/aa-september/guide/loop.svg");
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    background-size: 28px 34px;
+    padding-left: 48px;
+  }
+
+  .search-box input::placeholder {
+    color: #999;
+  }
+
+  .search-box::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+    z-index: 1;
+  }
+
+  .c-container .content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .c-container .sidebar {
+    background: #f0ece4;
+    border-radius: 24px;
+    overflow: hidden;
+    min-width: 350px;
+    flex-shrink: 0;
+    border: 1px solid #cbc8c2;
+    padding: 12px 10px;
+  }
+
+  .sidebar-item {
+    padding: 20px 12px;
+    border-bottom: 1px solid #d0cdc6;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .sidebar-item.active {
+    color: #ea1917;
+    font-weight: 600;
+  }
+
+  .sidebar-item:hover {
+    color: #a50034;
+  }
+
+  .sidebar-item:last-child {
+    border-bottom: none;
+  }
+
+  .sidebar-item::after {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url("/content/dam/channel/wcms/kz/aa-september/guide/ch-r.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-left: 5px;
+    vertical-align: middle;
+    margin-top: 3px;
+  }
+
+  .c-container .main-content {
+    background: #f0ece4;
+    border-radius: 24px;
+    padding: 32px;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #cbc8c2;
+  }
+
+  .c-container .main-content h2 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #000;
+  }
+
+  .c-container .faq-item {
+    border-bottom: 1px solid #d0cdc6;
+    padding: 24px 0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .c-container .faq-question {
+    font-size: 24px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
+    line-height: 32px;
+  }
+
+  .faq-question:hover {
+    color: #ea1917;
+  }
+
+  .faq-question::after {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-image: url("/content/dam/channel/wcms/kz/aa-september/guide/ch-d.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .faq-question.expanded::after {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    margin-top: 16px;
+    color: #000;
+    font-size: 24px;
+    line-height: 32px;
+    display: none;
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  .faq-answer.show {
+    display: block;
+  }
+
+  .c-container .tab-content {
+    display: none;
+  }
+
+  .c-container .tab-content.active {
+    display: block;
+  }
+
+  .form-side {
+    border: 1px solid #cbc8c2;
+    border-radius: 24px;
+    margin: 40px 0;
+    padding: 20px;
+  }
+
+  .form-side span {
+    font-size: 24px;
+  }
+
+  .form-side p {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+  }
+
+  .form-side .sidebar-item {
+    color: #fff;
+    background: #e91816;
+    border-radius: 24px;
+    padding: 12px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .form-side .sidebar-item::after {
+    background-image: url(/content/dam/channel/wcms/kz/aa-september/20/ch-r.svg) !important;
+  }
+
+  .mobile-accordion-wrapper {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .c-container {
+      padding: 0;
+    }
+
+    .c-header {
+      padding: 0 16px;
+    }
+
+    .c-header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .c-header p {
+      font-size: 16px;
+      line-height: 24px;
+      margin-top: 0px;
+    }
+
+    .search-c-container {
+      margin-bottom: 16px;
+      padding: 0 16px;
+    }
+
+    .search-box input {
+      padding: 14px 18px 14px 45px;
+      font-size: 14px;
+    }
+
+    .search-box::before {
+      left: 16px;
+      font-size: 16px;
+    }
+
+    .left-side,
+    .c-container .content > .main-content {
+      display: none !important;
+    }
+
+    .mobile-accordion-wrapper {
+      display: block;
+      padding: 0;
+      width: 100%;
+    }
+
+    .mobile-accordion-item {
+      margin-bottom: 0;
+      width: 100%;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .mobile-accordion-item:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-accordion-header {
+      background: #fff;
+      border: none;
+      border-radius: 0;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      color: #000;
+      width: 100%;
+    }
+
+    .mobile-accordion-header:hover {
+      background: #f5f5f5;
+    }
+
+    .mobile-accordion-header.active {
+      background: #ea1917;
+      color: white;
+      font-weight: 500;
+    }
+
+    .mobile-accordion-header::after {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background-image: url("/content/dam/channel/wcms/kz/aa-september/guide/ch-d.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .mobile-accordion-header.active::after {
+      transform: rotate(180deg);
+      filter: brightness(0) invert(1);
+    }
+
+    .mobile-accordion-content {
+      display: none;
+      background: #f0ece4;
+      border: none;
+      border-radius: 0;
+      padding: 20px;
+      margin-top: 0;
+      width: 100%;
+    }
+
+    .mobile-accordion-content.active {
+      display: block;
+    }
+
+    .mobile-accordion-content .faq-item {
+      border-bottom: 1px solid #d0cdc6;
+      padding: 18px 0;
+    }
+
+    .mobile-accordion-content .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-accordion-content .faq-question {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #000;
+    }
+
+    .mobile-accordion-content .faq-question:hover {
+      color: #ea1917;
+    }
+
+    .mobile-accordion-content .faq-question::after {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background-image: url("/content/dam/channel/wcms/kz/aa-september/guide/ch-d.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .mobile-accordion-content .faq-question.expanded::after {
+      transform: rotate(180deg);
+    }
+
+    .mobile-accordion-content .faq-answer {
+      margin-top: 12px;
+      color: #000;
+      font-size: 14px;
+      line-height: 22px;
+      display: none;
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mobile-accordion-content .faq-answer.show {
+      display: block;
+    }
+
+    .mobile-accordion-item.form-item {
+      width: 100%;
+      border: 2px solid #ea1917;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+
+    .mobile-accordion-item.form-item .mobile-accordion-header {
+      background: #fff;
+      border: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      position: relative;
+      padding: 16px 50px 16px 20px;
+      border-radius: 16px;
+    }
+
+    .mobile-accordion-item.form-item .mobile-accordion-header.active {
+      background: #ea1917;
+      color: white;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .mobile-accordion-item.form-item .form-title {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .mobile-accordion-item.form-item .form-subtitle {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .mobile-accordion-item.form-item .mobile-accordion-header::after {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .mobile-accordion-item.form-item .mobile-accordion-header.active::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .mobile-accordion-item.form-item .mobile-accordion-content {
+      border-radius: 0 0 16px 16px;
+    }
+  }
+</style>
+
+<div class="c-container">
+  <div class="c-header">
+    <h1>LG Гид</h1>
+    <p>
+      Ваш помощник по технике LG — ответы на вопросы, советы и полезные
+      инструкции в одном месте
+    </p>
+  </div>
+
+  <div class="search-c-container">
+    <div class="search-box">
+      <input type="text" placeholder="Что ищете?" />
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Desktop Layout -->
+    <div class="left-side" style="max-width: 350px">
+      <div class="sidebar">
+        <div class="sidebar-item active" data-tab="tech">
+          Оплата и рассрочка
+        </div>
+        <div class="sidebar-item" data-tab="orders">Гарантия</div>
+        <div class="sidebar-item" data-tab="delivery">Доставка</div>
+        <div class="sidebar-item" data-tab="payment">Установка</div>
+        <div class="sidebar-item" data-tab="installation">Заказы</div>
+        <div class="sidebar-item" data-tab="techn">Техника LG</div>
+        <div class="sidebar-item" data-tab="website">Сайт</div>
+        <div class="sidebar-item" data-tab="service">Сервис</div>
+        <div class="sidebar-item" data-tab="smarttv">Смарт ТВ</div>
+        <div class="sidebar-item" data-tab="howto">Как выбрать технику</div>
+      </div>
+      <div class="form-side">
+        <span>Остались вопросы?</span>
+        <p>
+          Оставьте заявку, мы вам перезвоним и поможем разобраться во всех
+          деталях
+        </p>
+        <div class="sidebar-item" data-tab="form">Задать вопрос</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="tab-content active" id="tech">
+        <h2>Оплата и рассрочка</h2>
+        <div class="faq-item">
+          <div class="faq-question">Какие способы оплаты доступны?</div>
+          <div class="faq-answer">
+            Вы можете оплатить заказ наличными при получении, банковской картой
+            онлайн или оформить рассрочку на 3, 6 или 12 месяцев.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Можно ли оформить рассрочку? На каких условиях?
+          </div>
+          <div class="faq-answer">
+            До 24 месяцев — через Halyk Bank, Freedom Credit
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Нужно ли открывать новую карту для рассрочки?
+          </div>
+          <div class="faq-answer">
+            Да, если это требование банка — магазин не может изменить условия
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Можно ли оформить цену со скидкой в рассрочку в Каспи приложении?
+          </div>
+          <div class="faq-answer">
+            К сожалению, оформить покупку со скидкой в рассрочку нельзя. В
+            магазине Kaspi можно выбрать продавца LG Electronics, однако на этот
+            товар программы лояльности уже не распространяются.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Как осуществляется оплата банковскими картами?
+          </div>
+          <div class="faq-answer">
+            Оплата осуществляется через защищённую платёжную систему FreedomPay.
+            Мы принимаем карты VISA и MasterCard <br />
+            <b>Как проходит оплата:</b><br />
+            1.После оформления заказа вы попадёте на защищённую платёжную
+            страницу.<br />
+            2.Введите данные карты: номер, имя владельца, срок действия и
+            CVV/CVC-код (3 цифры с обратной стороны карты).<br />
+            3.Подтвердите оплату через SMS-код от вашего банка (3D Secure).<br />
+            <b>Возможные причины отказа: </b> <br />
+            Банковская карта не поддерживает проведение онлайн-операций<br />
+            На счёте недостаточно средств<br />
+            Указаны некорректные реквизиты карты<br />
+            Истёк срок действия карты<br />
+            Установлен лимит на операции в интернет-магазинах<br />
+            - Если возникли вопросы — свяжитесь с нашим колл-центром по номеру
+            2255 (бесплатно с мобильного). <br />
+            <b>Безопасность данных:</b><br />
+            Ваши персональные данные и данные карты передаются по зашифрованному
+            каналу и не сохраняются на сайте. <br />
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Как узнать статус заказа при оформлении рассрочки или кредита?
+          </div>
+          <div class="faq-answer">
+            После успешного оформления рассрочки/кредита в интернет-магазине LG
+            статус заказа можно проверить в личном кабинете в разделе
+            <a href="https://gp1prod.lg.com/kz/my-account/order-list/"
+              >«Мои заказы»</a
+            >
+            или на странице
+            <a
+              href="https://www.lg.com/kz/support/order-support/track-my-order/"
+              >«Отследить мой заказ»</a
+            >
+            . Для получения статуса заказа нужно будет указать e-mail и номер
+            Вашего заказа из письма, отправленного на почту указанную в заказе.
+            Обновление информации может занять некоторое время. Обратите
+            внимание на то, что одобрение происходит на стороне Банка,
+            выбранного покупателем.
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="orders">
+        <h2>Гарантия</h2>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Какой срок гарантии на технику LG?
+          </div>
+          <div class="faq-answer">
+            12 месяцев + до 10 лет на инверторные компрессоры и двигатели
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            Что входит в гарантийное обслуживание?
+          </div>
+          <div class="faq-answer">
+            Бесплатный ремонт заводских дефектов, замена деталей в сервисных
+            центрах LG
+          </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Распространяется ли гарантия на аксессуары?
+            </div>
+            <div class="faq-answer">
+              Нет — на пульты, кабели, батареи и 3D-очки гарантия не
+              распространяется
+            </div>
+        </div>
+      </div>
+
+        <div class="tab-content" id="delivery">
+          <h2>Доставка</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какой срок доставки при заказе на сайте LG?
+            </div>
+            <div class="faq-answer">
+              Доставка осуществляется в кратчайшие сроки и зависит от вашего
+              региона, но всю актуальную информацию вы увидите при подтверждении
+              заказа
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли отслеживать заказ после оформления?
+            </div>
+            <div class="faq-answer">
+              Да, после оформления вы можете отслеживать статус заказа. Для этого
+              достаточно ввести номер заказа на странице отслеживания:
+              <br />
+              <a
+                href="https://www.lg.com/kz/support/order-support/track-my-order/"
+                >Отследить заказ</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Сколько стоит доставка заказа?
+            </div>
+            <div class="faq-answer">
+              Интернет-магазин LG осуществляет бесплатную премиум доставку заказов
+              по всем городам Республики Казахстан.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              В какие населенные пункты возможна доставка?
+            </div>
+            <div class="faq-answer">
+              Доставка заказов из интернет-магазина LG осуществляется по всей
+              территории Республики Казахстан. Сроки доставки зависят от региона и
+              рассчитываются в рабочих днях: Алматы: 1-2 дня<br />
+              Шымкент, Каскелен, Талгар, Талдыкорган: 2-4 дня<br />
+              Астана, Есик, Конаев, Тараз, Караганда, Кызылорда, Жаркент: 3-6
+              дней<br />
+              Балхаш, Жезказган, Костанай, Павлодар, Петропавловск, Темиртау,
+              Кокшетау, Семей, Усть-Каменогорск: 6-8 дней<br />
+              Актобе, Байконур, Экибастуз: 7-9 дней<br />
+              Актау, Атырау, Уральск: 14 дней<br />
+              Жанаозен: 12-14 дней
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что делать если адрес в заказе указан неверно?
+            </div>
+            <div class="faq-answer">
+              Если покупатель указал неверный адрес в заказе, необходимо
+              обратиться в колл-центр интернет-магазина LG по номеру 2255 (звонок
+              с мобильного телефона бесплатный). Смена адреса доставки возможна
+              только один раз. Просим обратить внимание, что в случае смены
+              адреса, сроки доставки могут быть увеличены
+            </div>
+          </div>
+          
+          
+
+        </div>
+
+        <div class="tab-content" id="payment">
+          <h2>Установка</h2>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              На какие товары распространяется бесплатная установка?
+            </div>
+            <div class="faq-answer">
+              Стиральные машины, посудомоечные машины, телевизоры — на
+              определённые модели. Установка включает распаковку, подключение,
+              первичную настройку и рекомендации по эксплуатации
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              В каких городах доступна бесплатная установка товаров?
+            </div>
+            <div class="faq-answer">
+              Установка товаров мастерами авторизованных сервисных центров LG
+              осуществляется в 24 городах Республики Казахстан: <br />
+              Алматы<br />
+              Астана<br />
+              Актау<br />
+              Актобе<br />
+              Атырау<br />
+              Балхаш<br />
+              Жезказган<br />
+              Жетысай<br />
+              Караганда<br />
+              Кокшетау<br />
+              Костанай<br />
+              Кызылорда<br />
+              Оскемен<br />
+              Павлодар<br />
+              Петропавловск<br />
+              Рудный<br />
+              Семей<br />
+              Талдыкорган<br />
+              Тараз<br />
+              Темиртау<br />
+              Туркестан<br />
+              Уральск<br />
+              Шымкент<br />
+              Экибастуз<br />
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что включает в себя установка товара?
+            </div>
+            <div class="faq-answer">
+              <b>Для стиральных машин и сушильных машин установка включает:</b>
+              <br />
+              - Распаковку.<br />
+              - Подключение водозаборного шланга к крану.<br />
+              - Подключение дренажного шланга к водоотводу (канализации), либо к
+              соответствующему отводу сифона сливной системы ванны или
+              раковины.<br />
+              - Снятие транспортировочных болтов.<br />
+              - Подключение кабеля питания стиральной, сушильной машины к
+              электророзетке.<br />
+              - Услуги по вертикальной сборке стиральных и сушильных машин.<br />
+              - Выставление стиральной, сушильной машины по уровню.<br />
+              - Объяснение основных функций, включение, краткое руководство по
+              использованию.<br />
+  
+              <b>Для телевизоров установка включает:</b><br />
+              - Распаковку.<br />
+              - Сборку (монтаж подставки для установки на тумбу).<br />
+              - Установку отдельно приобретенных покупателем настенных креплений и
+              монтаж телевизора на настенное крепление.<br />
+              - Подключение кабеля питания, поставляемого вместе с телевизором, к
+              электророзетке.<br />
+              - Настройку телеканалов.<br />
+              - Разъяснение основных функций и возможное подключение к
+              беспроводной сети Wi-Fi.<br />
+              - Подсоединение к каким-либо приборам, принадлежащим покупателю
+              (декодер, аудиосистема, приложение Miracast).<br />
+  
+              <b
+                >Для встраиваемой техники (газовая поверхность, варочная
+                поверхность, микроволновая печь, духовой шкаф, холодильник)
+                установка включает: </b
+              ><br />
+              - Распаковку.<br />
+              - Установку товара на подготовленное место.<br />
+              - Выравнивание товара по уровню.<br />
+              - Проверку точек подключения.<br />
+              - Подключение с использованием деталей из комплекта.<br />
+              - Проверку работы на различных режимах.<br />
+              - Подключение газового прибора, проверка герметичности
+              соединений.<br />
+              - Консультацию мастера.<br />
+  
+              <b>Для вытяжки установка включает:</b><br />
+              - Навеску вытяжки по уровню.<br />
+              - Подключение с использованием деталей из комплекта вытяжки.<br />
+              - Монтаж вытяжной гофры к готовому вытяжному каналу.<br />
+              - Монтаж декоративного кожуха.<br />
+              - Проверку точки электропитания.<br />
+              - Проверку работы вытяжки.<br />
+              - Консультацию пользователя.<br />
+  
+              <b>Для холодильника установка включает:</b><br />
+              - Распаковку.<br />
+              - Установку товара на подготовленное место.<br />
+              - Краткое руководство по использованию. <br />
+  
+              <b>Для LG styler:</b><br />
+              - Распаковку.<br />
+              - Установку товара на подготовленное место.<br />
+              - Краткое руководство по использованию. <br />
+  
+              * Услуги не включают в себя выполнение каких-либо плотницких работ,
+              прокладки труб и всех тех услуг, которые перечислены среди
+              вспомогательных услуг и не включены в основную стоимость
+              аккредитованной установки. <br />
+              ** Услуги по установке и подключению осуществляются в соответствии с
+              действующими нормами. Услуги осуществляются исключительно на уже
+              имеющихся системах (электричество / вода / газ), которые полностью
+              функциональны и соответствуют действующим нормам безопасности.
+              <br />*** Аксессуары, технически необходимые для установки товара,
+              такие как кронштейны, заглушки, адаптеры, гофры, шланги,
+              переходники, кабеля и удлинители предоставляются покупателем.
+              <br />**** Услуги по установке товара предоставляются в 24 городах
+              Республики Казахстан. Со списком городов, в которых доступна
+              установка, можно ознакомиться здесь.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как подготовить место для установки техники?
+            </div>
+            <div class="faq-answer">
+              Для того, чтобы мастер авторизованного сервисного-центра LG смог
+              провести установку, необходимо подготовить место для купленного
+              товара. <br />
+              <b> Для телевизоров: </b><br />
+              -Обеспечить расположение электророзетки в радиусе 1 метра от
+              предполагаемого места расположения телевизора.<br />
+              -Если предполагается установка телевизора на стену, необходимо
+              дополнительно приобрести настенные крепления для выбранной модели до
+              прибытия сотрудника авторизованного сервис-цента LG.<br />
+              -Обеспечить доступность интернета.<br />
+              <b>Для холодильников:</b><br />
+              -Обеспечить расположение электророзетки в непосредственной близости
+              от предполагаемого места расположения холодильника. <br />
+              -Пространство для установки холодильника должно быть освобождено от
+              посторонних предметов. <br />
+              <b>Для стиральных машин:</b><br />
+              -Обеспечить расположение электророзетки в радиусе 1 метра от
+              предполагаемого места расположения стиральной машины.<br />
+              -Пространство для установки стиральной машины должно быть
+              освобождено от посторонних предметов.<br />
+              -К месту установки должны быть подведены кран для подключения воды и
+              канализационный отвод для подключения слива.<br />
+  
+              <b>Для встраиваемых микроволновых печей и духовых шкафов:</b><br />
+              -Обеспечить расположение электророзетки в непосредственной близости
+              от предполагаемого места установки.<br />
+              -Пространство для встраиваемой микроволновой печи необходимо
+              освободить от посторонних предметов.<br />
+  
+              <b>Для встраиваемых посудомоечных машин:</b><br />
+              -Обеспечить расположение электророзетки в непДосредственной близости
+              от предполагаемого места установки.<br />
+              -Пространство для встраиваемой посудомоечной машины необходимо
+              освободить от посторонних предметов.<br />
+              -К месту установки должны быть подведены кран для подключения воды и
+              канализационный отвод для подключения слива.<br />
+  
+              <b>Для встраиваемых варочных поверхностей:</b><br />
+              -Обеспечить доступность отдельной линии электропитания.<br />
+              -Обеспечить доступ к газовому крану.<br />
+              -Пространство для встраиваемой варочной поверхности необходимо
+              освободить от посторонних предметов.<br />
+  
+              <b>Для встраиваемых холодильников:</b><br />
+              -Обеспечить расположение электророзетки в непосредственной близости
+              от предполагаемого места установки.<br />
+              -Пространство для встраиваемого холодильника необходимо освободить
+              от посторонних предметов.<br />
+  
+              <b>Для вытяжек:</b><br />
+              -Обеспечить расположение электророзетки в непосредственной близости
+              от предполагаемого места установки.<br />
+              -Пространство для установки вытяжки необходимо освободить от
+              посторонних предметов.<br />
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="tab-content" id="installation">
+          <h2 style="border-bottom: 1px solid #d0cdc6">Общее</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как я могу отслеживать свой заказ?
+            </div>
+            <div class="faq-answer">
+              Вы можете проверить статус своего заказа в разделе «Мои заказы»
+              интернет-магазина LG. Если вы оформили заказ как гость, вы можете
+              отслеживать свой заказ по следующей ссылке:
+              <a
+                href="https://www.lg.com/kz/support/order-support/track-my-order/"
+                >https://www.lg.com/kz/support/order-support/track-my-order/</a
+              >
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Нужно ли мне регистрироваться, чтобы совершить покупку?
+            </div>
+            <div class="faq-answer">
+              Регистрироваться необязательно — вы можете оформить заказ и без
+              учётной записи. <br />
+              Однако регистрация даёт дополнительные преимущества:<br />
+              • доступ к специальным скидкам и акциям;<br />
+              • возможность отслеживать статус своих заказов в личном кабинете
+              «Моя учётная запись»<br />
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как сделать заказ?
+            </div>
+            <div class="faq-answer">
+              Совершите покупку в интернет-магазине LG в 3 простых шага!
+              <br />
+              1. Выберите товар, который хотите купить, и нажмите кнопку «Добавить
+              в корзину».<br />
+              2. Выберите, продолжить ли покупки или нажмите «Перейти к оформлению
+              заказа». Когда вы закончите покупки, нажмите «Ваша корзина», а затем
+              нажмите «Перейти к оформлению заказа».<br />
+              3. Заполните всю необходимую информацию для доставки и следуйте
+              инструкциям по оплате. Вы получите электронное письмо с
+              подтверждением вашего заказа.<br />
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Могу ли я изменить адрес доставки для моего заказа?
+            </div>
+            <div class="faq-answer">
+              Если вы указали неверный адрес в заказе, необходимо обратитьсяопла в
+              колл-центр интернет-магазина LG по номеру 2255 (звонок с мобильного
+              телефона бесплатный). Смена адреса доставки возможна только один
+              раз. Просим обратить внимание, что в случае смены адреса, сроки
+              доставки могут быть увеличены
+            </div>
+          </div>
+          <div class="faq-item" style="border-bottom: unset">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Где можно ознакомиться с условиями покупки и возврата товаров?
+            </div>
+            <div class="faq-answer">
+              С условиями покупки и возврата товаров Вы можете ознакомиться в
+              <a href="https://searchengine.group/seb/tc-kz.html"
+                >Условиях продажи</a
+              >
+              .
+            </div>
+          </div>
+          <h2 style="margin-top: 32px; border-bottom: 1px solid #d0cdc6">
+            Отмена заказа
+          </h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Могу ли я отменить заказ?
+            </div>
+            <div class="faq-answer">
+              Да, вы можете отменить заказ до момента его отправки со склада. В
+              этом случае вам будет возвращена полная сумма оплаты. После отправки
+              заказа отмена невозможна. <br />
+              Если товар уже был отправлен и вы отказались от его получения при
+              доставке, обратная доставка будет оплачена вами согласно тарифам
+              курьерской службы. Пожалуйста, учитывайте, что стоимость обратной
+              доставки вычитается из суммы возврата
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли изменить состав заказа?
+            </div>
+            <div class="faq-answer">
+              Нет, к сожалению, изменить состав заказа невозможно. Если Вы хотите
+              выбрать другой товар, необходимо отменить существующий заказ и
+              оформить новый. <br />
+              Вы можете отменить заказ, позвонив в службу поддержки
+              интернет-магазина LG по номеру 2255 (звонок с мобильного телефона
+              бесплатный).
+            </div>
+          </div>
+          <div class="faq-item" style="border-bottom: unset">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              У моего заказа кнопка «Отменить заказ» не активна. Как я могу
+              отменить заказ?
+            </div>
+            <div class="faq-answer">
+              Если кнопка "Отменить заказ" не активна, значит Ваш заказ уже
+              передан службе доставки. После отправки заказа со склада его отмена
+              невозможна. Вы можете воспользоваться правом возврата товара в
+              порядке, установленном законодательством Республики Казахстан. Если
+              товар уже был отправлен и вы хотите отказаться от его получения,
+              обратная доставка будет оплачена вами согласно тарифам курьерской
+              службы
+            </div>
+          </div>
+          <h2 style="margin-top: 32px; border-bottom: 1px solid #d0cdc6">
+            Возврат
+          </h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              В течение какого времени я могу вернуть заказ?
+            </div>
+            <div class="faq-answer">
+              Вы можете вернуть товар в течение 14 дней с момента его получения,
+              если: <br />
+              • товар не был в употреблении;<br />
+              • сохранён товарный вид и потребительские свойства;<br />
+              • упаковка и комплектность полностью сохранены (включая пломбы,
+              ярлыки, защитные плёнки и обёртку);<br />
+              • имеется товарная накладная подтверждающая покупку.<br />
+  
+              Возврат осуществляется в соответствии с Законом Республики Казахстан
+              «О защите прав потребителей».<br />
+  
+              Для возврата заказа вы можете позвонить по номеру 2255<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли вернуть заказ, с момента покупки которого прошло больше 14
+              дней?
+            </div>
+            <div class="faq-answer">
+              В соответствии со статьёй 14 Закона Республики Казахстан «О защите
+              прав потребителей», возврат или обмен товара надлежащего качества
+              невозможен после истечении 14 календарных дней с момента его
+              получения. <br />
+  
+              По истечении этого срока возврат товара по причине «передумал» или
+              «не подошел» не предусмотрен. Исключение составляют только ситуации,
+              когда в товаре обнаружен производственный дефект, скрытый брак либо
+              иные недостатки, не зависящие от покупателя. В этих случаях возврат
+              или обмен осуществляется в рамках гарантийных обязательств
+              производителя
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как я могу вернуть товар?
+            </div>
+            <div class="faq-answer">
+              Для оформления возврата свяжитесь с нашей службой поддержки по
+              телефону 2255. Специалист подскажет порядок действий и поможет
+              согласовать удобный способ возврата товара. <br />
+  
+              Возврат денежных средств будет осуществлен после доставки и проверки
+              заказа на складе LG. Дальнейшие сроки поступления денежных средств
+              зависят от политики принимающего банка.<br />
+              Для получения возврата денег на банковскую карту покупателя, при
+              оформлении возврата в необходимо указать:<br />
+              Название банка<br />
+              Номер лицевого счета получателя<br />
+              БИК банка<br />
+              Номер банковской карты физического лица<br />
+              ФИО владельца банковской карты<br />
+              ИИН владельца<br />
+              В случае покупки в рассрочку/кредит: рассрочка/кредит аннулируется в
+              сроки, установленные кредитующим банком. <br />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="techn">
+          <h2>Техника LG</h2>
+          <h2 style="margin-top: 32px">Стиральные машины</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие бывают типы стиральных машин LG — фронтальные или
+              вертикальные?
+            </div>
+            <div class="faq-answer">
+              LG выпускает стиральные машины как с фронтальной загрузкой, так и с
+              вертикальной загрузкой. <br />
+              Фронтальные модели — популярны благодаря высокой
+              энергоэффективности, большему объёму барабана и широкому выбору
+              функций, включая технологии LG AI DD™ (автоматическая настройка
+              стирки в зависимости от типа ткани) и TurboWash™ (ускоренная
+              стирка).<br />
+  
+              Вертикальные модели — компактнее по ширине, удобны для небольших
+              помещений, обеспечивают лёгкий доступ к белью без необходимости
+              наклоняться и оснащаются фирменными функциями LG, такими как паровая
+              стирка и бережная обработка тканей.<br />
+  
+              Оба типа машин LG отличаются надёжностью, современным дизайном и
+              технологиями для экономии воды и энергии<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать подходящую модель по размеру и загрузке?
+            </div>
+            <div class="faq-answer">
+              При выборе стиральной машины LG по размеру и загрузке важно
+              учитывать пространство, где она будет установлена, и объём стирки в
+              вашей семье. <br />
+              Размер корпуса:<br />
+  
+              Для стандартных ванных или кухонь подойдёт полноразмерная
+              фронтальная модель (глубина около 55–60 см).<br />
+  
+              Для небольших помещений или узких ниш LG предлагает узкие модели
+              (глубина от 36 см), которые экономят место без значительной потери
+              функционала.<br />
+  
+              При ограниченном пространстве по ширине или невозможности установки
+              фронтальной модели подойдёт вертикальная загрузка (ширина около 40
+              см).<br />
+  
+              Объём загрузки барабана:<br />
+  
+              До 6 кг — для 1–2 человек или небольших стирок.<br />
+  
+              7–8 кг — оптимально для семьи из 3–4 человек.<br />
+  
+              9–12 кг — для больших семей, частых стирок или габаритных вещей
+              (пледы, одеяла).<br />
+  
+              Машины LG оснащены технологией AI DD™, которая автоматически
+              подбирает режим стирки в зависимости от веса и типа тканей, поэтому
+              даже при большом барабане можно стирать малые загрузки с экономией
+              воды и электроэнергии
+              <br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое AI DD и как работает интеллектуальная стирка?
+            </div>
+            <div class="faq-answer">
+              AI DD™ — это фирменная технология LG, которая делает стирку более
+              бережной и эффективной за счёт искусственного интеллекта.
+              <br />
+              Принцип работы: <br />
+              Датчики взвешивают бельё и определяют его объём. <br />
+  
+              Система анализирует тип ткани и степень её жёсткости, используя базу
+              данных с тысячами сценариев стирки. <br />
+  
+              Машина автоматически подбирает оптимальные движения барабана, время,
+              скорость и интенсивность стирки. <br />
+  
+              Преимущества AI DD™: <br />
+              До 18% меньше повреждений тканей по сравнению с обычной стиркой.
+              <br />
+  
+              Более точная подача воды и моющего средства. <br />
+  
+              Оптимальное время цикла — экономия энергии и воды. <br />
+  
+              Возможность сочетать бережный уход с эффективным удалением
+              загрязнений. <br />
+  
+              Эта технология доступна во многих моделях стиральных машин LG с
+              фронтальной загрузкой, а в комбинации с функциями TurboWash™ и
+              Steam™ она обеспечивает ещё более быструю и гигиеничную стирку.
+              <br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как часто нужно чистить барабан и фильтры?
+            </div>
+            <div class="faq-answer">
+              Для поддержания эффективности работы и гигиеничности стирки в
+              стиральных машинах LG рекомендуется: <br />
+              Чистка барабана — примерно 1 раз в месяц или после 20–30 циклов
+              стирки. <br />
+              Во многих моделях есть автоматическая программа Tub Clean (или
+              «Очистка барабана»), которая удаляет остатки моющих средств, накипь
+              и бактерии с помощью горячей воды и интенсивных движений барабана.
+              <br />
+  
+              Чистка фильтра насоса — примерно 1 раз в 1–2 месяца (или чаще, если
+              стираете много вещей, которые могут оставлять ворс или мелкие
+              предметы). <br />
+              Это предотвращает засоры, улучшает слив воды и продлевает срок
+              службы насоса. <br />
+  
+              Чистка фильтра подачи воды — 1–2 раза в год, чтобы удалить накипь и
+              мелкие частицы из сеточек на входе шлангов. <br />
+  
+              Регулярная профилактика помогает избежать неприятных запахов,
+              повышает качество стирки и снижает износ деталей машины <br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживают ли модели LG паровую обработку?
+            </div>
+            <div class="faq-answer">
+              Да, многие стиральные машины LG поддерживают функцию паровой
+              обработки благодаря технологии LG Steam™.<br />
+              Как это работает:<br />
+              Пар подаётся в барабан, проникает вглубь волокон ткани, размягчая
+              загрязнения и облегчая их удаление.<br />
+  
+              Высокая температура пара уничтожает до 99,9% бактерий и аллергенов
+              (подтверждено BAF — British Allergy Foundation).<br />
+  
+              Пар разглаживает ткань, уменьшая количество складок, что облегчает
+              глажку.<br />
+  
+              Преимущества паровой обработки LG:<br />
+              Гигиеническая стирка детской одежды и вещей для людей с
+              чувствительной кожей.<br />
+  
+              Освежение вещей без полноценной стирки.<br />
+  
+              Сокращение образования запахов.<br />
+  
+              Функция LG Steam™ доступна в ряде фронтальных и некоторых
+              вертикальных моделей, а в премиальных линейках она часто сочетается
+              с AI DD™ и TurboWash™ для максимального комфорта и экономии времени
+              <br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает функция дозагрузки белья?
+            </div>
+            <div class="faq-answer">
+              Функция дозагрузки белья в стиральных машинах LG называется Add Item
+              (или «Дозагрузка»).<br />
+              Как она работает:<br />
+              Во время стирки, если вы забыли положить вещь, нажмите кнопку
+              Pause/Start.<br />
+  
+              Машина безопасно остановит барабан и разблокирует дверцу.<br />
+  
+              Вы сможете добавить забытые вещи — от носков до полотенец.<br />
+  
+              После закрытия дверцы стирка продолжится с того же места.<br />
+  
+              Особенности и ограничения:<br />
+              Дозагрузка доступна на большинстве этапов стирки, кроме слива воды и
+              работы при высокой температуре (для безопасности).<br />
+  
+              Можно добавлять как одежду, так и небольшие аксессуары, которые
+              забыли при запуске программы.<br />
+  
+              Преимущества:<br />
+              Экономия времени — не нужно запускать отдельный цикл для пары
+              вещей.<br />
+  
+              Удобство при стирке детской одежды или в ситуациях, когда находите
+              забытые вещи уже после старта программы<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Почему стиральная машина шумит при отжиме?
+            </div>
+            <div class="faq-answer">
+              Шум при отжиме в стиральных машинах LG может появляться по разным
+              причинам — как нормальным, так и требующим внимания.<br />
+              Нормальные причины шума<br />
+              Высокие обороты барабана — во время интенсивного отжима звук
+              усиливается, особенно при больших загрузках.<br />
+  
+              Распределение белья — если вещи в барабане сбились в один ком,
+              барабан вращается с лёгким дисбалансом. Машины LG с технологией 6
+              Motion Direct Drive пытаются перераспределить бельё, но лёгкий шум
+              всё же возможен.<br />
+  
+              Возможные проблемы<br />
+              Неровная установка — если машина стоит неровно, появляется вибрация
+              и гул.<br />
+  
+              Посторонние предметы — монеты, пуговицы или мелкие вещи, попавшие
+              между барабаном и баком.<br />
+  
+              Износ амортизаторов — детали, отвечающие за гашение вибраций, могут
+              со временем терять эффективность.<br />
+  
+              Перегрузка барабана — слишком большое количество вещей создаёт
+              дополнительную нагрузку на мотор.<br />
+  
+              Что делать<br />
+              Убедиться, что машина установлена по уровню и на устойчивой
+              поверхности.<br />
+  
+              Не перегружать барабан и равномерно распределять бельё.<br />
+  
+              Проверять карманы одежды перед стиркой.<br />
+  
+              При сохранении сильного шума обратиться в официальный сервис LG для
+              диагностики.<br />
+  
+              Благодаря инверторному Direct Drive мотору большинство моделей LG
+              работают значительно тише обычных машин, поэтому сильный посторонний
+              шум — сигнал к проверке<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как подключить стиралку к смартфону через LG ThinQ?
+            </div>
+            <div class="faq-answer">
+              Подключение стиральной машины LG к смартфону через приложение LG
+              ThinQ позволяет управлять стиркой дистанционно, получать уведомления
+              и загружать дополнительные программы.<br />
+              Пошаговая инструкция<br />
+              Скачайте приложение LG ThinQ<br />
+  
+              Доступно в Google Play и App Store.<br />
+  
+              Включите Wi-Fi на стиральной машине<br />
+  
+              На панели управления нажмите и удерживайте кнопку с иконкой Wi-Fi
+              (или SmartThinQ) в течение 3–5 секунд, пока индикатор Wi-Fi не
+              начнёт мигать.<br />
+  
+              Запустите LG ThinQ на смартфоне<br />
+  
+              Создайте или войдите в свой LG-аккаунт.<br />
+  
+              Нажмите Добавить устройство и выберите категорию “Стиральная
+              машина”.<br />
+  
+              Следуйте инструкциям в приложении<br />
+  
+              Выберите вашу модель.<br />
+  
+              Подключите телефон к домашней сети Wi-Fi (2,4 ГГц).<br />
+  
+              Введите пароль от сети, когда приложение попросит.<br />
+  
+              Завершите настройку<br />
+  
+              Приложение отправит данные сети в стиральную машину.<br />
+  
+              После подключения индикатор Wi-Fi на панели загорится постоянно.<br />
+  
+              Возможности LG ThinQ для стиральной машины<br />
+              Запуск и остановка стирки дистанционно.<br />
+  
+              Уведомления о завершении цикла.<br />
+  
+              Загрузка новых программ стирки.<br />
+  
+              Просмотр истории стирок.<br />
+  
+              Диагностика неисправностей через Smart Diagnosis™.<br />
+  
+              Для стабильной работы требуется постоянное подключение машины к
+              домашнему Wi-Fi.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что делать, если появляется ошибка OE или LE?
+            </div>
+            <div class="faq-answer">
+              В стиральных машинах LG ошибки OE и LE означают разные неполадки:<br />
+  
+              Ошибка OE — проблема со сливом воды<br />
+  
+              Возможные причины:<br />
+  
+              Засорён сливной фильтр или шланг.<br />
+  
+              Забит сифон или канализация.<br />
+  
+              Перегиб или передавливание сливного шланга.<br />
+  
+              Что делать:<br />
+  
+              Выключить машину и вынуть вилку из розетки.<br />
+  
+              Очистить сливной фильтр (находится внизу за маленькой крышкой).<br />
+  
+              Проверить сливной шланг на перегибы и засоры.<br />
+  
+              Если проблема не устранена — обратиться в сервис LG.<br />
+  
+              Ошибка LE — проблема с работой двигателя (Lock Error)<br />
+  
+              Возможные причины:<br />
+  
+              Перегрузка барабана.<br />
+  
+              Слишком тяжёлые или крупные вещи в одной стирке.<br />
+  
+              Сбой в работе двигателя или его датчиков.<br />
+  
+              Что делать:<br />
+  
+              Выключить машину, вынуть вилку и подождать 10–15 минут.<br />
+  
+              Разгрузить барабан (убрать лишние или слишком тяжёлые вещи).<br />
+  
+              Запустить стирку снова.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие режимы стирки самые экономичные?
+            </div>
+            <div class="faq-answer">
+              В стиральных машинах LG самые экономичные режимы — это программы,
+              которые оптимизируют расход воды, электроэнергии и времени, сохраняя
+              качество стирки.<br />
+  
+              Экономичные режимы<br />
+              Быстрая стирка (Quick / Speed 14 / 30 мин.)<br />
+  
+              Для слегка загрязнённого белья.<br />
+  
+              Короткое время работы = меньше расхода воды и электричества.<br />
+  
+              Eco 40–60 (в моделях с европейским стандартом
+              энергоэффективности)<br />
+  
+              Стирает при умеренных температурах, но эффективно удаляет
+              загрязнения.<br />
+  
+              Экономит до 30–40% энергии по сравнению с обычной стиркой.<br />
+  
+              Холодная стирка (Cold Wash)<br />
+  
+              Без нагрева воды — минимум энергозатрат.<br />
+  
+              Эффективна при использовании современных моющих средств.<br />
+  
+              TurboWash™ (в моделях LG с этой функцией)<br />
+  
+              Сокращает время цикла до 39 минут.<br />
+  
+              Меньше времени работы нагревателя и мотора = экономия ресурсов<br />
+            </div>
+          </div>
+          <h2 style="margin-top: 32px">Холодильники</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое DoorCooling+ и чем он лучше обычного охлаждения?
+            </div>
+            <div class="faq-answer">
+              DoorCooling+ — это фирменная технология LG, обеспечивающая
+              равномерное и быстрое охлаждение внутри холодильника, включая
+              пространство у дверцы. Дополнительная вентиляционная панель в
+              верхней части камеры направляет поток холодного воздуха прямо к
+              полкам на дверце, где температура обычно выше.
+              <br />Преимущества по сравнению с обычным охлаждением: <br />
+              Быстрее восстанавливает температуру после открытия двери. <br />
+  
+              Равномерное распределение холода по всем уровням, включая
+              труднодоступные зоны. <br />
+  
+              Дольше сохраняет свежесть продуктов, особенно молочных и напитков,
+              которые часто хранятся на дверце. <br />
+  
+              Благодаря DoorCooling+ продукты остаются свежими дольше, а
+              энергопотребление может быть ниже за счёт более стабильного климата
+              внутри холодильника. <br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает система Total No Frost?
+            </div>
+            <div class="faq-answer">
+              Total No Frost — это технология LG, которая предотвращает
+              образование наледи и инея в холодильнике и морозильной камере.
+              Система использует постоянную циркуляцию холодного воздуха и
+              контроль влажности, благодаря чему на стенках и продуктах не
+              образуется лёд.
+              <br />Как это работает: <br />
+              Равномерная подача охлаждённого воздуха через специальные каналы в
+              каждой камере.<br />
+  
+              Удаление излишней влаги из воздуха, что исключает появление инея.<br />
+  
+              Поддержание стабильной температуры на всех полках и в отделениях.<br />
+  
+              Преимущества:<br />
+              Не нужно тратить время на разморозку.<br />
+  
+              Продукты не слипаются и сохраняют естественный вид.<br />
+  
+              Холодильник работает стабильнее и экономичнее.<br />
+  
+              Если хочешь, я могу сделать тебе серию таких ответов и по другим
+              ключевым технологиям LG, чтобы у тебя был полный FAQ без разрыва в
+              стиле.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать холодильник по объему и типу (Side-by-Side,
+              двухкамерный)?
+            </div>
+            <div class="faq-answer">
+              При выборе холодильника важно учитывать количество людей в семье,
+              привычки хранения продуктов и свободное место на кухне.
+              <br />
+              1. Определите подходящий объём:<br />
+              До 250 л — для 1–2 человек, компактные модели или однокамерные
+              варианты.<br />
+  
+              250–400 л — для семьи из 3–4 человек, оптимальны двухкамерные
+              холодильники.<br />
+  
+              400 л и больше — для больших семей или тех, кто делает крупные
+              закупки, подойдут модели Side-by-Side или Door-in-Door.<br />
+  
+              2. Выберите тип:<br />
+              Двухкамерный — классическая компоновка с морозильником (сверху или
+              снизу). Универсален, занимает меньше места, подходит для большинства
+              кухонь.<br />
+  
+              Side-by-Side — двери открываются как у шкафа, большой полезный
+              объём, удобный доступ к полкам. Идеален для просторных кухонь и
+              хранения больших запасов.<br />
+  
+              Door-in-Door (в моделях Side-by-Side) — дополнительная створка для
+              быстрого доступа к часто используемым продуктам, снижает потери
+              холода.<br />
+  
+              Совет LG: Перед покупкой измерьте пространство на кухне, учитывая
+              зазор для вентиляции и угол открывания дверей.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что означает ошибка FF E или CO E?
+            </div>
+            <div class="faq-answer">
+              Эти коды ошибок появляются на дисплее холодильников LG и указывают
+              на неполадки в работе системы охлаждения или связи между модулями.
+              <br />
+              FF E — неисправность вентилятора морозильной камеры (Freezer Fan
+              Error). Это может быть связано с обмерзанием, поломкой двигателя
+              вентилятора или сбоем в подаче питания на него.<br />
+  
+              CO E — ошибка связи между основным модулем управления и дисплеем
+              (Communication Error). Обычно возникает из-за повреждения кабеля,
+              разъёмов или сбоя в модуле.<br />
+  
+              Что делать: Отключите холодильник от сети на 5–10 минут, затем
+              включите снова — иногда ошибка сбрасывается.<br />
+  
+              Проверьте, нет ли посторонних предметов или льда, мешающих работе
+              вентилятора (для FF E).<br />
+  
+              Если код появляется снова — обратитесь в официальный сервис LG, так
+              как может потребоваться диагностика и замена деталей.<br />
+  
+              Важно: Продолжать работу с неисправностью может привести к ухудшению
+              охлаждения и порче продуктов.<br />
+  
+              Если нужно, я могу подготовить тебе целый список кодов ошибок LG с
+              расшифровкой — это будет готовый FAQ-раздел "Ошибки и их значения".
+              Это удобно и для пользователей, и для SEO.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как подключить холодильник к Wi-Fi и управлять через приложение?
+            </div>
+            <div class="faq-answer">
+              Холодильники LG с поддержкой LG ThinQ позволяют управлять
+              настройками и получать уведомления прямо со смартфона. <br />
+  
+              Пошаговая инструкция:<br />
+  
+              Скачайте приложение LG ThinQ на смартфон (доступно в App Store и
+              Google Play).<br />
+  
+              Войдите в свой аккаунт LG или создайте новый.<br />
+  
+              Включите Wi-Fi на холодильнике — удерживайте кнопку Wi-Fi на панели
+              управления до появления значка подключения.<br />
+  
+              В приложении выберите Добавить устройство → Бытовая техника →
+              Холодильник.<br />
+  
+              Следуйте инструкциям на экране: выберите свою сеть Wi-Fi, введите
+              пароль и дождитесь окончания синхронизации.<br />
+  
+              Что даёт управление через LG ThinQ:<br />
+  
+              Изменение температуры и режимов работы.<br />
+  
+              Уведомления о неплотно закрытой двери или ошибках.<br />
+  
+              Мониторинг энергопотребления.<br />
+  
+              Доступ к функциям Smart Diagnosis для удалённой диагностики.<br />
+  
+              Совет LG: Для стабильной работы подключайте холодильник к сети Wi-Fi
+              2.4 ГГц и обеспечьте устойчивый сигнал в месте установки.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает зона свежести и нулевая камера?
+            </div>
+            <div class="faq-answer">
+              Зона свежести и нулевая камера в холодильниках LG созданы для
+              оптимального хранения скоропортящихся продуктов — мяса, рыбы,
+              морепродуктов, свежих овощей и фруктов.<br />
+              Как это работает:<br />
+              Температурный режим — около 0 °C, что замедляет рост бактерий и
+              процессы порчи, но не замораживает продукты.<br />
+  
+              Оптимальная влажность — поддерживается на уровне, подходящем для
+              конкретного типа продуктов:<br />
+  
+              высокая — для овощей и фруктов, чтобы они не увядали;<br />
+  
+              низкая — для мяса и рыбы, чтобы избежать лишней влаги.<br />
+  
+              Изолированная конструкция — отдельный ящик с собственным потоком
+              холодного воздуха, чтобы температура была стабильной и не зависела
+              от других зон холодильника.<br />
+  
+              Преимущества:<br />
+              Продукты дольше сохраняют вкус, текстуру и питательные вещества.<br />
+  
+              Нет необходимости замораживать и потом размораживать, что экономит
+              время и сохраняет качество.<br />
+  
+              Удобная организация хранения — всё, что нужно использовать в
+              ближайшие дни, находится в одном месте.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какой уровень шума считается нормальным?
+            </div>
+            <div class="faq-answer">
+              Для современных холодильников LG нормальным считается уровень шума
+              от 32 до 41 дБ в зависимости от модели.<br />
+              Для сравнения:<br />
+              30 дБ — шёпот на расстоянии 1 метра.<br />
+  
+              40 дБ — тихий разговор.<br />
+  
+              Что важно учитывать:<br />
+              При работе компрессора или системы охлаждения могут быть слышны
+              тихие щелчки, гул или звук движения хладагента — это нормальные
+              рабочие шумы.<br />
+  
+              В режиме интенсивного охлаждения (например, после загрузки большого
+              количества продуктов) шум может быть чуть выше, но после
+              стабилизации температуры он снижается.<br />
+  
+              Если появились необычные звуки — скрежет, сильный треск или
+              постоянный громкий гул — стоит обратиться в сервис для
+              диагностики.<br />
+  
+              Совет LG: Для минимизации шума установите холодильник на ровную
+              поверхность и оставьте зазоры для вентиляции.<br />
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что делать, если холодильник не морозит?
+            </div>
+            <div class="faq-answer">
+              Если холодильник LG перестал морозить, сначала проверьте простые
+              причины, которые можно устранить самостоятельно.<br />
+              1. Проверьте настройки:<br />
+              Убедитесь, что температура в морозильной камере установлена на
+              нужный уровень (обычно от –18 °C до –20 °C).<br />
+  
+              Если недавно загружали много тёплых продуктов, устройству нужно
+              время для восстановления холода.<br />
+  
+              2. Оцените условия установки:<br />
+              Холодильник должен стоять на расстоянии от стены для нормальной
+              вентиляции.<br />
+  
+              Избегайте установки рядом с плитой, батареей или под прямыми
+              солнечными лучами.<br />
+  
+              3. Проверьте дверь:<br />
+              Убедитесь, что уплотнитель цел и плотно прилегает.<br />
+  
+              Частое или длительное открывание двери снижает эффективность
+              охлаждения.<br />
+  
+              4. Осмотрите панель и индикаторы:<br />
+              Если горят коды ошибок (например, FF E или CO E), следуйте
+              инструкции по их устранению или обратитесь в сервис.<br />
+  
+              Когда обращаться в сервис LG:<br />
+              Морозильная камера остаётся тёплой более 24 часов.<br />
+  
+              Есть посторонние шумы, запах гари или утечка жидкости.<br />
+  
+              Холодильник не реагирует на изменение настроек.<br />
+  
+              Совет LG: Регулярно очищайте вентиляционные отверстия и следите,
+              чтобы в камерах не было перегрузки продуктами — это улучшает
+              циркуляцию воздуха.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как часто нужно размораживать морозильную камеру?
+            </div>
+            <div class="faq-answer">
+              Частота разморозки зависит от типа вашей морозильной камеры:<br />
+              Система Total No Frost (без инея) — разморозка не требуется, так как
+              холодный воздух циркулирует и удаляет лишнюю влагу, предотвращая
+              образование льда. Достаточно периодически протирать внутренние
+              поверхности для гигиены.<br />
+  
+              Капельная или статическая система охлаждения — рекомендуется
+              размораживать морозильную камеру примерно 1–2 раза в год или когда
+              слой льда достигает 3–5 мм.<br />
+  
+              Почему важно размораживать вовремя:<br />
+              Лёд снижает эффективность охлаждения.<br />
+  
+              Морозильник начинает потреблять больше электроэнергии.<br />
+  
+              Продукты могут храниться меньше по времени.<br />
+  
+              Совет LG: Чтобы ускорить разморозку, отключите морозильную камеру от
+              сети, извлеките продукты и используйте тёплую (но не горячую) воду
+              или мягкую ткань. Не используйте острые предметы для удаления льда —
+              это может повредить поверхность и трубки хладагента.<br />
+  
+              Если хочешь, я могу сделать отдельный FAQ-ответ "Нужно ли
+              размораживать холодильник с No Frost" — он будет логично продолжать
+              эту тему и полезен для SEO.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как отличить оригинальную стиральную машину LG от фейка
+            </div>
+            <div class="faq-answer">
+              1. Проверьте модель на сайте LG.KZ Введите название модели в поиске
+              официального интернет магазина lg.com/kz. Поддельные модели найти
+              будет невозможно. <br />
+  
+              2. Качество логотипа LG Оригинал: логотип отличного качества,
+              аккуратный, ровный, не отслаивается Подделка: логотип плохого
+              качества, может быть кривым, приклеенным, отслаивается <br />
+  
+              3. Серийный номер и модель Проверьте наличие серийного номера и
+              названия модели в трех местах: <br />
+  
+              • На стикере в правом верхнем углу при открытии дверцы машины (также
+              указаны контакты сервисных центров) <br />
+              • На стикере на боковой стороне стиральной машины На угловом стикере
+              на коробке <br />
+              • Важно: все серийные номера и названия моделей должны совпадать. У
+              подделок нет полной информации или номера на стикерах различаются.
+              <br />
+  
+              4. Гарантия Оригинальная техника LG имеет: 1 год общей гарантии 10
+              лет гарантии на инверторный прямой привод (Inverter Direct Drive)
+              Подделки не имеют официальной гарантии и сервисного обслуживания в
+              авторизованных центрах LG. <br />
+  
+              5. Место покупки Покупайте только на официальном сайте LG.KZ или у
+              официальных партнеров: Эврика, Мечта, Сулпак, Технодом,
+              Техноград.<br />
+  
+              Подробнее:
+              <a href="https://www.lg.com/kz/antifake/"
+                >https://www.lg.com/kz/antifake/</a
+              >
+            </div>
+          </div>
+          <h2 style="margin-top: 32px">Телевизоры LG</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Чем отличаются OLED, QNED и NanoCell?
+            </div>
+            <div class="faq-answer">
+              Эти технологии применяются в телевизорах LG, но каждая из них имеет
+              свои особенности отображения и подходит для разных задач.<br />
+              1. OLED (Organic Light Emitting Diode)<br />
+              Каждый пиксель излучает свет самостоятельно, без подсветки.<br />
+  
+              Плюсы: идеальный чёрный цвет, бесконечная контрастность, высокая
+              скорость отклика, ультратонкий дизайн.<br />
+  
+              Лучше всего подходит: для фильмов, игр и просмотра в тёмных
+              помещениях, где важна глубина чёрного и точность цветов.<br />
+  
+              2. QNED (Quantum NanoCell + Mini LED)<br />
+              Комбинация технологии NanoCell и квантовых точек с подсветкой Mini
+              LED.<br />
+  
+              Плюсы: очень яркое изображение, глубокие цвета, высокая детализация
+              в светлых и тёмных сценах, широкий угол обзора.<br />
+  
+              Лучше всего подходит: для просмотра в ярко освещённых комнатах,
+              спортивных трансляций и контента с HDR.<br />
+  
+              3. NanoCell<br />
+              ЖК-дисплей с LED-подсветкой и слоем наночастиц, которые фильтруют
+              лишние цвета для более чистой цветопередачи.<br />
+  
+              Плюсы: естественные оттенки, стабильное изображение под разными
+              углами, доступная цена.<br />
+  
+              Лучше всего подходит: для повседневного просмотра ТВ и фильмов, в
+              том числе в больших компаниях.<br />
+  
+              Кратко:<br />
+              OLED — максимальная контрастность и глубина цвета.<br />
+  
+              QNED — яркость, цветовой диапазон и детализация.<br />
+  
+              NanoCell — сбалансированное качество изображения по доступной
+              цене.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать диагональ в зависимости от расстояния до экрана?
+            </div>
+            <div class="faq-answer">
+              Оптимальная диагональ зависит от того, на каком расстоянии вы
+              планируете смотреть телевизор. Слишком маленький экран снизит эффект
+              погружения, а слишком большой может вызывать дискомфорт.<br />
+              Рекомендация LG: расстояние от глаз до экрана должно быть примерно в
+              1,5–2,5 раза больше диагонали телевизора.<br />
+              Расстояние до экрана<br />
+              Рекомендуемая диагональ<br />
+              1,2–1,5 м<br />
+              32″–43″<br />
+              1,6–2,0 м<br />
+              43″–50″<br />
+              2,1–2,5 м<br />
+              50″–55″<br />
+              2,6–3,0 м<br />
+              55″–65″<br />
+              3,1–3,5 м<br />
+              65″–75″<br />
+              3,6 м и более<br />
+              75″ и больше<br />
+  
+              Советы:<br />
+              Для 4K и 8K телевизоров можно выбирать диагональ больше — высокая
+              чёткость позволяет сидеть ближе без потери качества.<br />
+  
+              Учитывайте габариты комнаты и расположение мебели, чтобы экран
+              удобно вписался в интерьер.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое webOS и какие приложения доступны?
+            </div>
+            <div class="faq-answer">
+              webOS — это фирменная операционная система LG для телевизоров Smart
+              TV, которая обеспечивает быстрый доступ к контенту, удобное
+              управление и поддержку множества приложений.<br />
+              Особенности webOS:<br />
+              Интуитивно понятный интерфейс с горизонтальной панелью запуска.<br />
+  
+              Быстрое переключение между ТВ-каналами, приложениями и внешними
+              устройствами.<br />
+  
+              Поддержка голосового управления и поиска.<br />
+  
+              Возможность персонализации — закрепление любимых приложений и
+              каналов.<br />
+  
+              Доступные приложения:<br />
+              В LG Content Store можно скачать и установить:<br />
+              Стриминг и кино: Netflix, YouTube, Amazon Prime Video, Apple TV,
+              Okko, Megogo, IVI, Kinopoisk и др.<br />
+  
+              ТВ и спорт: LG Channels, Setanta Sports, UEFA.tv и другие.<br />
+  
+              Музыка: Spotify, Deezer, Apple Music.<br />
+  
+              Игры и развлечения: отдельные приложения и облачные игровые
+              сервисы.<br />
+  
+              Совет LG: Наличие конкретных приложений зависит от региона, поэтому
+              при покупке уточните список доступных сервисов для вашей страны.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживает ли телевизор Dolby Vision и Atmos?
+            </div>
+            <div class="faq-answer">
+              Многие модели телевизоров LG поддерживают технологии Dolby Vision и
+              Dolby Atmos для максимально качественного просмотра фильмов и
+              сериалов.<br />
+              Dolby Vision — формат расширенного динамического диапазона (HDR),
+              который обеспечивает более яркие и насыщенные цвета, глубокий чёрный
+              и детализированное изображение даже в самых тёмных или светлых
+              сценах.<br />
+  
+              Dolby Atmos — технология объёмного 3D-звука, создающая эффект
+              присутствия за счёт передачи звуков сверху, сбоку и сзади.<br />
+  
+              Как узнать, поддерживает ли ваш телевизор эти технологии:<br />
+              Проверьте характеристики модели на официальном сайте LG.<br />
+  
+              Откройте меню настроек телевизора — в разделе изображения и звука
+              будет указан поддерживаемый формат.<br />
+  
+              При воспроизведении контента, совместимого с Dolby Vision или Atmos,
+              на экране может появляться соответствующий значок.<br />
+  
+              Совет LG: Для полного эффекта Dolby Atmos используйте совместимую
+              аудиосистему или саундбар LG.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как подключить саундбар LG и использовать WOW Orchestra?
+            </div>
+            <div class="faq-answer">
+              WOW Orchestra — это технология LG, которая синхронизирует динамики
+              телевизора и саундбара, создавая более широкий и насыщенный звук.
+              Вместо того чтобы заменять звук ТВ, саундбар работает вместе с ним,
+              усиливая эффект погружения.<br />
+              Как подключить и активировать WOW Orchestra:<br />
+              Подключите саундбар к телевизору LG с поддержкой WOW Orchestra через
+              HDMI eARC или по беспроводному соединению Bluetooth/Wi-Fi (в
+              зависимости от модели).<br />
+  
+              Убедитесь, что на телевизоре установлена последняя версия прошивки
+              webOS.<br />
+  
+              На телевизоре откройте Настройки → Звук → Выбор динамика и выберите
+              режим WOW Orchestra.<br />
+  
+              При необходимости настройте баланс и громкость в меню звука для
+              оптимального результата.<br />
+  
+              Преимущества WOW Orchestra:<br />
+              Слаженная работа динамиков ТВ и саундбара.<br />
+  
+              Более глубокие басы и чёткие высокие частоты.<br />
+  
+              Широкая звуковая сцена, эффект объёмного звучания.<br />
+  
+              Совет LG: Для лучшего результата используйте оригинальные саундбары
+              LG, так как WOW Orchestra работает только в связке «телевизор LG +
+              саундбар LG» с поддержкой этой технологии.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как настроить игровой режим и HDMI 2.1?
+            </div>
+            <div class="faq-answer">
+              Телевизоры LG с поддержкой HDMI 2.1 и игрового режима позволяют
+              получать максимально плавную картинку, минимальную задержку и
+              использовать функции нового поколения консолей и ПК.<br />
+              1. Подключите игровое устройство:<br />
+              Используйте кабель HDMI 2.1.<br />
+  
+              Подключите его к порту телевизора, помеченному как HDMI 2.1 или
+              4K@120Hz/eARC.<br />
+  
+              2. Активируйте игровой режим:<br />
+              На пульте нажмите Settings (Настройки) → Изображение → Режим
+              изображения → Игра.<br />
+  
+              Либо включите ALLM (Автоматический игровой режим) — телевизор сам
+              перейдёт в игровой режим при подключении консоли или ПК.<br />
+  
+              3. Настройте параметры HDMI 2.1:<br />
+              VRR (Variable Refresh Rate) — адаптивная частота обновления для
+              плавного изображения.<br />
+  
+              ALLM (Auto Low Latency Mode) — автоматическое снижение задержки.<br />
+  
+              4K@120Hz — для максимальной чёткости и скорости в динамичных
+              играх.<br />
+  
+              4. Дополнительные игровые функции LG:<br />
+              Game Optimizer — панель с быстрыми настройками графики, звука и
+              задержки.<br />
+  
+              HGiG — оптимизация HDR под игры для точной цветопередачи.<br />
+  
+              Совет LG: Для игр в 4K 120 Гц используйте качественный
+              сертифицированный кабель HDMI Ultra High Speed и убедитесь, что
+              консоль или ПК поддерживают этот стандарт.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Почему не обновляются приложения?
+            </div>
+            <div class="faq-answer">
+              Если приложения на телевизоре LG с webOS не обновляются, причиной
+              может быть как отсутствие интернет-соединения, так и настройки самой
+              системы.<br />
+              Возможные причины и решения:<br />
+              Нет подключения к интернету<br />
+  
+              Проверьте соединение в меню Настройки → Сеть.<br />
+  
+              При необходимости переподключитесь к Wi-Fi или используйте кабель
+              Ethernet.<br />
+  
+              Недостаточно свободной памяти<br />
+  
+              Удалите неиспользуемые приложения через LG Content Store.<br />
+  
+              Перезагрузите телевизор.<br />
+  
+              Старая версия webOS или прошивки<br />
+  
+              Обновите ПО телевизора в Настройки → Общие → О телевизоре →
+              Обновление ПО.<br />
+  
+              Проблема с LG Content Store<br />
+  
+              Временно отключите и снова включите телевизор.<br />
+  
+              Проверьте, установлен ли правильный регион в настройках, так как
+              список и обновления приложений зависят от него.<br />
+  
+              Сбой сервера или приложения<br />
+  
+              Иногда обновления задерживаются со стороны разработчиков. Попробуйте
+              позже.<br />
+  
+              Совет LG: Для автоматического получения обновлений включите функцию
+              Автообновление приложений в настройках LG Content Store.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как зайти в сервисное меню?
+            </div>
+            <div class="faq-answer">
+              Сервисное меню телевизоров LG предназначено для специалистов и
+              используется для диагностики и настройки, недоступных в обычном
+              меню.<br />
+              Важно:<br />
+              Изменение параметров без специальных знаний может привести к
+              некорректной работе устройства или потере гарантии. Поэтому для
+              доступа в сервисное меню рекомендуется обращаться в официальный
+              сервис LG.<br />
+              Общий принцип доступа (для специалистов):<br />
+              Используется фирменный сервисный пульт LG или комбинация кнопок на
+              пульте Magic Remote/стандартном пульте.<br />
+  
+              Конкретная комбинация зависит от модели и года выпуска телевизора и
+              не публикуется в открытых источниках, чтобы избежать случайных
+              изменений.<br />
+  
+              Почему лучше не входить самостоятельно:<br />
+              Сервисное меню содержит настройки калибровки, работы матрицы,
+              питания и прошивки.<br />
+  
+              Ошибочные действия могут привести к сбою, невозможности загрузки или
+              повреждению оборудования.<br />
+  
+              Совет LG: Если требуется диагностика или изменение сервисных
+              параметров — обратитесь в авторизованный центр LG, где специалисты
+              безопасно выполнят настройку.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что делать при появлении полос на экране?
+            </div>
+            <div class="faq-answer">
+              Появление горизонтальных или вертикальных полос на экране телевизора
+              LG может быть связано как с настройками, так и с неисправностью
+              оборудования.<br />
+              1. Проверьте источник сигнала:<br />
+              Переключите на другой канал, HDMI-порт или приложение.<br />
+  
+              Если полосы видны только при просмотре с определённого устройства
+              (приставка, ПК), проблема может быть в нём или в кабеле.<br />
+  
+              2. Проверьте кабели и соединения:<br />
+              Используйте исправный HDMI-кабель, предпочтительно сертифицированный
+              High Speed или Ultra High Speed.<br />
+  
+              Надёжно подключите кабель, при необходимости замените его.<br />
+  
+              3. Перезагрузите телевизор:<br />
+              Выключите и отсоедините его от сети на 5–10 минут, затем включите
+              снова.<br />
+  
+              4. Проверьте настройки изображения:<br />
+              В меню Настройки → Изображение сбросьте параметры к заводским или
+              попробуйте другой режим.<br />
+  
+              5. Когда обращаться в сервис:<br />
+              Полосы появляются на всех источниках и в меню телевизора.<br />
+  
+              Есть следы механических повреждений или попадания жидкости.<br />
+  
+              Проблема сохраняется после проверки кабелей и перезагрузки.<br />
+  
+              Совет LG: Если телевизор на гарантии, не пытайтесь разбирать его
+              самостоятельно — это может усугубить проблему и лишить гарантии.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает функция Smart Diagnosis?
+            </div>
+            <div class="faq-answer">
+              Smart Diagnosis — это фирменная технология LG, которая помогает
+              быстро определить причину неисправности техники и передать данные в
+              сервисный центр для точной диагностики.<br />
+              Как это работает:<br />
+              Встроенные датчики устройства фиксируют ошибки и состояние
+              работы.<br />
+  
+              При запуске Smart Diagnosis данные передаются в сервис LG либо через
+              приложение LG ThinQ, либо через звуковой сигнал по телефону.<br />
+  
+              Система анализирует информацию и предлагает решение — от простых
+              действий пользователя до рекомендации обратиться в сервис.<br />
+  
+              Как использовать:<br />
+              Через приложение LG ThinQ<br />
+  
+              Откройте приложение, выберите устройство и функцию Smart
+              Diagnosis.<br />
+  
+              Следуйте инструкциям на экране.<br />
+  
+              По телефону с сервисным центром<br />
+  
+              Позвоните в поддержку LG.<br />
+  
+              Когда специалист попросит, поднесите микрофон телефона к панели
+              устройства.<br />
+  
+              Нажмите и удерживайте кнопку Smart Diagnosis — устройство издаст
+              специальный сигнал.<br />
+  
+              Преимущества:<br />
+              Быстрая диагностика без вызова мастера.<br />
+  
+              Точная информация о проблеме.<br />
+  
+              Экономия времени и средств на ремонт.<br />
+  
+              Совет LG: Используйте Smart Diagnosis при первых признаках
+              неисправности — это поможет быстрее устранить проблему и избежать
+              серьёзных поломок.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как отличить оригинальный телевизор LG от фейка
+            </div>
+            <div class="faq-answer">
+              1. Проверьте модель на сайте LG.KZ Введите название модели в поиске
+              официального интернет-магазина lg.com/kz. Поддельные названия
+              моделей найти будет невозможно. <br />
+  
+              2. Упаковка Оригинал: уникальный крафтовый материал с черным принтом
+              и логотипом LG Подделка: цветные коробки с приклеенным логотипом в
+              виде стикера<br />
+  
+              3. Качество и расположение логотипа Оригинал: логотип выгравирован,
+              одного цвета (например, на модели Ultra HD) Подделка: логотип
+              плохого качества, цветной, кривой и приклеен Расположение логотипа:
+              На телевизорах QNED: логотип расположен сбоку На телевизорах OLED:
+              логотип находится на задней панели
+              <br />
+              4. Серийный номер и модель Проверьте наличие в трех местах: На
+              стикере на задней панели телевизора На коробке и стикере на коробке
+              На экране телевизора: нажмите кнопку "выключить звук" на пульте три
+              раза — появится окно с информацией о модели и серийном номере У
+              подделки при нажатии "выключить звук" три раза отображается только
+              шкала уровня звука.
+              <br />
+              5. Заставка при выключении Оригинал: при выключении на экране
+              появляется заставка с логотипом LG Подделка: может отображаться
+              что-то другое (например, "VBS Hub")
+              <br />
+              6. Место покупки Покупайте только на официальном сайте LG.KZ или у
+              официальных партнеров: Эврика, Мечта, Сулпак, Технодом, Техноград.
+              7. Гарантия Оригинальная техника LG имеет 1 год гарантии на всю
+              продукцию с сервисным обслуживанием в авторизованных центрах.
+              <br />
+              Подробнее:
+              <a href="https://www.lg.com/kz/antifake/"
+                >https://www.lg.com/kz/antifake/</a
+              >
+            </div>
+          </div>
+          <h2 style="margin-top: 32px">Пылесосы LG</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Чем отличаются модели с компрессором от обычных циклонных?
+            </div>
+            <div class="faq-answer">
+              В линейке пылесосов LG встречаются два основных типа — с
+              компрессорной технологией и обычные циклонные. Оба типа используют
+              циклон для отделения пыли от воздуха, но работают по-разному.<br />
+              1. Циклонные пылесосы (обычные)<br />
+              Воздух с пылью закручивается в колбе, частицы отделяются
+              центробежной силой.<br />
+  
+              Пыль собирается в контейнер, который нужно опорожнять вручную.<br />
+  
+              Простой и надёжный механизм, но при частом использовании контейнер
+              может быстро заполняться.<br />
+  
+              2. Пылесосы с компрессором (Kompressor™)<br />
+              Имеют встроенный механизм, который прессует пыль и мусор в плотный
+              брикет внутри контейнера.<br />
+  
+              За счёт прессования пыль занимает до 3 раза меньше места.<br />
+  
+              Контейнер нужно очищать реже, пыль меньше пылит при выбросе.<br />
+  
+              Преимущества компрессорных моделей:<br />
+              Более редкая очистка контейнера.<br />
+  
+              Чище и гигиеничнее процесс опорожнения.<br />
+  
+              Удобно для аллергиков, так как меньше контакта с пылью.<br />
+  
+              Совет LG: Если вы часто убираете большие площади или у вас есть
+              домашние животные, модель с Kompressor™ будет удобнее и потребует
+              меньше обслуживания.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Подходит ли пылесос LG для влажной уборки?
+            </div>
+            <div class="faq-answer">
+              Возможность влажной уборки зависит от конкретной модели пылесоса
+              LG.<br />
+              Большинство классических и циклонных пылесосов LG — предназначены
+              только для сухой уборки и не рассчитаны на контакт с водой.
+              Использование их для влажной уборки может повредить мотор и лишить
+              гарантии.<br />
+  
+              Модели с функцией влажной уборки (например, отдельные версии LG
+              CordZero™ с насадкой для протирки пола) оснащены специальным
+              резервуаром для воды и тканевым модулем. Они позволяют одновременно
+              пылесосить и протирать твёрдые покрытия.<br />
+  
+              Как проверить, поддерживает ли ваша модель влажную уборку:<br />
+              Посмотрите инструкцию или характеристики на официальном сайте LG.<br />
+  
+              Найдите обозначение насадки для влажной уборки в комплекте.<br />
+  
+              Обратите внимание на наличие резервуара для воды.<br />
+  
+              Совет LG: Для эффективной и безопасной влажной уборки используйте
+              только те модели, в которых эта функция предусмотрена
+              производителем, и заливайте чистую воду без моющих средств, если
+              иное не указано в инструкции.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какой уровень шума у популярных моделей?
+            </div>
+            <div class="faq-answer">
+              Уровень шума у пылесосов LG зависит от типа и модели.<br />
+              Сетевые и циклонные модели обычно работают в диапазоне 77–78 дБ —
+              это заметно, но комфортно для кратковременной уборки.<br />
+  
+              Беспроводные пылесосы LG CordZero™ немного громче — примерно 84 дБ в
+              максимальном режиме. Это сопоставимо со звуком интенсивного уличного
+              движения.<br />
+  
+              Роботы-пылесосы LG самые тихие: около 60 дБ в стандартном режиме и
+              примерно 62 дБ в турбо, что похоже на работу холодильника или шум
+              дождя.<br />
+  
+              Совет LG: Если для вас критичен минимальный шум, выбирайте
+              роботы-пылесосы или проводные модели с пониженным уровнем шума и
+              средней мощностью всасывания.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать мощность всасывания?
+            </div>
+            <div class="faq-answer">
+              Мощность всасывания определяет, насколько эффективно пылесос убирает
+              пыль, крошки и мусор с разных поверхностей.<br />
+              Для твёрдых полов (плитка, ламинат, паркет) достаточно мощности
+              около 150–200 Вт — этого хватит для удаления пыли и мелкого
+              мусора.<br />
+  
+              Для ковров с коротким ворсом лучше выбрать модель с мощностью от
+              200–250 Вт.<br />
+  
+              Для ковров с длинным или густым ворсом, уборки шерсти животных
+              оптимальна мощность 250 Вт и выше.<br />
+  
+              Что важно знать:<br />
+              Не путайте мощность всасывания с потребляемой мощностью — вторая
+              показывает, сколько энергии использует пылесос, а не его
+              эффективность.<br />
+  
+              У беспроводных моделей мощность часто указывается в Air Watts (AW),
+              и она может быть меньше, чем у сетевых, но при правильной
+              конструкции насадок эффективность уборки остаётся высокой.<br />
+  
+              Слишком высокая мощность для деликатных покрытий может быть лишней и
+              даже повредить их.<br />
+  
+              Совет LG: При выборе ориентируйтесь не только на цифры, но и на тип
+              насадок, качество фильтрации и удобство очистки контейнера — всё это
+              влияет на комфорт уборки.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие насадки входят в комплект?
+            </div>
+            <div class="faq-answer">
+              Набор насадок зависит от модели пылесоса LG, но чаще всего в
+              комплект входят:<br />
+              Основная насадка — для повседневной уборки полов и ковров. В
+              некоторых моделях есть турбощётка с вращающимся валиком для лучшего
+              сбора волос и шерсти.<br />
+  
+              Щелевая насадка — для уборки в узких и труднодоступных местах: между
+              мебелью, в углах, за батареями.<br />
+  
+              Щётка для мебели/пылевая щётка — мягкая насадка для бережной очистки
+              мебели, техники, подоконников.<br />
+  
+              Мини-турбощётка (в некоторых моделях) — для мягкой мебели, лестниц,
+              салона автомобиля, эффективна против шерсти домашних животных.<br />
+  
+              Насадка для влажной уборки (только у моделей с соответствующей
+              функцией) — с тканевым модулем и резервуаром для воды.<br />
+  
+              Совет LG: Перед покупкой уточните комплектацию именно вашей модели —
+              у LG есть версии с расширенным набором насадок, которые могут
+              заменить целый набор уборочного инвентаря.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает система фильтрации HEPA?
+            </div>
+            <div class="faq-answer">
+              HEPA (High Efficiency Particulate Air) — это высокоэффективный
+              фильтр тонкой очистки, который задерживает до 99,97% частиц размером
+              от 0,3 мкм. Он улавливает пыль, аллергены, пыльцу, споры плесени и
+              микрочастицы шерсти животных.<br />
+              Принцип работы:<br />
+              Воздух, проходящий через пылесос, очищается в несколько этапов:
+              сначала крупный мусор отделяется в контейнере с помощью циклона,
+              затем более мелкие частицы задерживаются промежуточными
+              фильтрами.<br />
+  
+              На последнем этапе HEPA-фильтр улавливает самые мелкие частицы,
+              предотвращая их выброс обратно в воздух.<br />
+  
+              Преимущества HEPA-фильтрации:<br />
+              Чистый воздух в помещении после уборки.<br />
+  
+              Снижение концентрации аллергенов.<br />
+  
+              Подходит для людей с аллергией и астмой.<br />
+  
+              Совет LG: Регулярно очищайте или заменяйте HEPA-фильтр в
+              соответствии с инструкцией вашей модели. Моющиеся фильтры нужно
+              полностью высушить перед установкой, чтобы избежать неприятного
+              запаха и плесени.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как чистить контейнер для пыли?
+            </div>
+            <div class="faq-answer">
+              Регулярная очистка контейнера обеспечивает стабильную мощность
+              всасывания и продлевает срок службы пылесоса LG.<br />
+              Пошаговая инструкция:<br />
+              Выключите пылесос и отсоедините его от сети или снимите аккумулятор
+              (для беспроводных моделей).<br />
+  
+              Снимите контейнер — откройте фиксатор или нажмите кнопку, в
+              зависимости от модели.<br />
+  
+              Опорожните содержимое в мусорный пакет. Для моделей с технологией
+              Kompressor™ дополнительно опустите рычаг прессования, чтобы
+              компактно сбросить пыль.<br />
+  
+              Промойте контейнер тёплой водой без моющих средств (если в
+              инструкции указано, что он моющийся).<br />
+  
+              Полностью высушите контейнер перед установкой обратно — это
+              предотвратит появление запаха и плесени.<br />
+  
+              Советы LG:<br />
+              Очищайте контейнер после каждой уборки или когда он заполнен на
+              2/3.<br />
+  
+              Не используйте острые предметы для удаления грязи, чтобы не
+              повредить пластик.<br />
+  
+              Регулярно проверяйте и очищайте фильтры, установленные внутри
+              контейнера.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживают ли модели LG вертикальное хранение?
+            </div>
+            <div class="faq-answer">
+              Да, многие беспроводные пылесосы LG, включая серию CordZero™,
+              поддерживают вертикальное хранение, но способ зависит от конкретной
+              модели.<br />
+              Модели с док-станцией — могут храниться вертикально в комплектной
+              стойке или на зарядной базе. Некоторые станции совмещают хранение с
+              зарядкой и местом для насадок.<br />
+  
+              Модели со складывающейся трубкой — занимают меньше места при
+              хранении в шкафу или у стены.<br />
+  
+              Модели без стойки — не предназначены для устойчивого вертикального
+              хранения в свободном положении, их нужно фиксировать в стеновом
+              креплении или устанавливать в док-станцию.<br />
+  
+              Совет LG: Перед покупкой уточните комплектацию — в некоторых версиях
+              вертикальная стойка идёт в комплекте, в других продаётся отдельно.
+              Это позволит организовать хранение так, чтобы пылесос был всегда под
+              рукой и готов к работе.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как долго работает аккумулятор в беспроводных моделях?
+            </div>
+            <div class="faq-answer">
+              Время работы зависит от модели пылесоса LG, режима мощности и
+              состояния аккумулятора.<br />
+              В стандартном режиме — до 40–60 минут от одного заряда (у некоторых
+              моделей с двумя аккумуляторами — до 80–120 минут без подзарядки).<br />
+  
+              В режиме повышенной мощности — примерно 20–30 минут.<br />
+  
+              В турбо-режиме — около 6–10 минут, так как мотор работает на
+              максимальной производительности.<br />
+  
+              Факторы, влияющие на время работы:<br />
+              Выбранный режим мощности.<br />
+  
+              Тип насадки (турбощётки расходуют заряд быстрее).<br />
+  
+              Возраст и состояние аккумулятора.<br />
+  
+              Температура окружающей среды.<br />
+  
+              Совет LG: Для беспроводных моделей CordZero™ можно докупить запасной
+              аккумулятор и увеличить общее время уборки в 2 раза. Заряжайте
+              батарею при комнатной температуре и не храните её полностью
+              разряженной, чтобы продлить срок службы.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Есть ли у LG роботы-пылесосы и как они ориентируются?
+            </div>
+            <div class="faq-answer">
+              Да, LG выпускает роботы-пылесосы серии HOM-BOT. Они предназначены
+              для автоматической уборки твёрдых полов и ковров с низким ворсом, а
+              также для поддержания чистоты между генеральными уборками.<br />
+              Как они ориентируются:<br />
+              Камеры и датчики — роботы оснащены фронтальной камерой и верхней
+              камерой (Dual Eye), которые сканируют потолок и пространство перед
+              собой, создавая карту помещения.<br />
+  
+              Гироскопы и инфракрасные сенсоры — помогают определять расстояние до
+              препятствий и избегать столкновений.<br />
+  
+              Датчики перепада высоты — защищают от падения с лестницы.<br />
+  
+              Запоминание маршрута — после первой уборки робот сохраняет карту,
+              что позволяет двигаться более эффективно и не проходить одно и то же
+              место дважды.<br />
+  
+              Преимущества роботов LG HOM-BOT:<br />
+              Низкий уровень шума (около 60 дБ).<br />
+  
+              Возможность программирования уборки по времени.<br />
+  
+              Лёгкое управление через пульт или приложение (в некоторых моделях —
+              через Wi-Fi).<br />
+  
+              Совет LG: Для максимальной эффективности перед запуском уберите с
+              пола провода и мелкие предметы, чтобы робот смог беспрепятственно
+              двигаться по маршруту.<br />
+            </div>
+          </div>
+          <h2 style="margin-top: 32px">Кондиционеры LG</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое инверторный компрессор и чем он лучше обычного?
+            </div>
+            <div class="faq-answer">
+              Инверторный компрессор — это тип компрессора, который может изменять
+              скорость работы в зависимости от условий внутри холодильника, а не
+              включаться и выключаться на полную мощность, как в обычных
+              моделях.<br />
+              Как он работает:<br />
+              В обычных компрессорах мотор запускается и работает на максимальной
+              скорости, затем полностью выключается, когда достигается нужная
+              температура.<br />
+  
+              В инверторных компрессорах скорость работы регулируется плавно — они
+              подстраиваются под нагрузку, поддерживая стабильную температуру без
+              резких колебаний.<br />
+  
+              Преимущества инверторного компрессора LG:<br />
+              Энергоэффективность — потребляет меньше электроэнергии за счёт
+              оптимизации работы.<br />
+  
+              Тихая работа — нет громких щелчков при включении и выключении.<br />
+  
+              Долговечность — меньше износ деталей благодаря плавной работе.<br />
+  
+              Лучшее хранение продуктов — температура более стабильна, что
+              помогает дольше сохранять свежесть.<br />
+  
+              Совет LG: Холодильники LG с инверторным линейным компрессором
+              дополнительно отличаются повышенной надёжностью и имеют расширенную
+              гарантию на компрессор (до 10 лет в зависимости от региона).<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать мощность кондиционера по площади помещения?
+            </div>
+            <div class="faq-answer">
+              Для эффективного охлаждения или обогрева важно подобрать кондиционер
+              с подходящей мощностью (холодопроизводительностью).<br />
+              Общее правило:<br />
+              На каждые 10 м² площади при стандартной высоте потолка 2,7 м
+              требуется примерно 1 кВт мощности охлаждения.<br />
+              Примеры подбора:<br />
+              Комната до 20 м² — кондиционер на 2,0–2,2 кВт (маркировка 07).<br />
+  
+              20–30 м² — 2,5–3,5 кВт (маркировка 09–12).<br />
+  
+              30–40 м² — 3,5–4,5 кВт (маркировка 12–14).<br />
+  
+              Более 40 м² — от 5,0 кВт и выше (маркировка 18 и больше).<br />
+  
+              Что ещё учитывать:<br />
+              Сторона, на которую выходят окна (южная — больше солнечного
+              тепла).<br />
+  
+              Количество и размер окон.<br />
+  
+              Наличие теплотехники (компьютеры, плита и др.).<br />
+  
+              Количество людей, находящихся в помещении.<br />
+  
+              Совет LG: Лучше выбирать модель с небольшим запасом мощности
+              (10–15%), чем с недостаточной — так кондиционер будет работать тише,
+              экономичнее и дольше.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживает ли модель функцию обогрева?
+            </div>
+            <div class="faq-answer">
+              Да, многие кондиционеры LG оснащены функцией обогрева и могут
+              использоваться как в холодное, так и в тёплое время года.<br />
+              Как это работает:<br />
+              Кондиционер с тепловым насосом реверсирует цикл работы — вместо
+              отвода тепла из помещения он подаёт его внутрь.<br />
+  
+              Это позволяет эффективно обогревать помещение при температуре на
+              улице до определённого предела (у современных моделей LG — обычно до
+              –15 °C, у некоторых — до –25 °C).<br />
+  
+              Как проверить, есть ли функция обогрева:<br />
+              Посмотрите характеристики вашей модели на официальном сайте LG.<br />
+  
+              Найдите в паспорте устройства или на пульте режим HEAT.<br />
+  
+              При выборе кондиционера уточните, входит ли он в категорию тепловых
+              насосов.<br />
+  
+              Совет LG: Кондиционер с обогревом — хорошая альтернатива
+              обогревателю в межсезонье, так как он потребляет меньше
+              электроэнергии при одинаковой отдаче тепла.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое технология Plasmaster Ionizer+?
+            </div>
+            <div class="faq-answer">
+              Plasmaster Ionizer+ — это фирменная технология очистки воздуха в
+              кондиционерах LG, которая с помощью ионизации уничтожает бактерии,
+              вирусы и нейтрализует неприятные запахи.<br />
+              Как это работает:<br />
+              В кондиционере встроен генератор ионов, который выпускает миллионы
+              положительных и отрицательных ионов в поток воздуха.<br />
+  
+              Эти ионы взаимодействуют с микроорганизмами и аллергенами, разрушая
+              их структуру.<br />
+  
+              В результате воздух становится чище и свежее, а запахи устраняются,
+              а не маскируются.<br />
+  
+              Преимущества Plasmaster Ionizer+:<br />
+              Уничтожает до 99,9% бактерий и вирусов (по результатам лабораторных
+              тестов LG).<br />
+  
+              Снижает количество аллергенов и пыли в воздухе.<br />
+  
+              Подходит для людей, чувствительных к качеству воздуха.<br />
+  
+              Освежает помещение, убирая запахи от готовки, сигарет или домашних
+              животных.<br />
+  
+              Совет LG: Чтобы технология работала максимально эффективно,
+              используйте режим ионизации регулярно и следите за чистотой фильтров
+              кондиционера.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как управлять кондиционером через смартфон?
+            </div>
+            <div class="faq-answer">
+              Многие современные кондиционеры LG поддерживают управление через
+              приложение LG ThinQ, что позволяет изменять настройки и
+              контролировать устройство удалённо.<br />
+              Пошаговая инструкция:<br />
+              Скачайте LG ThinQ из App Store или Google Play.<br />
+  
+              Создайте или войдите в свой аккаунт LG.<br />
+  
+              Включите Wi-Fi на кондиционере — удерживайте кнопку Wi-Fi или
+              Function на пульте, пока не появится индикатор подключения (см.
+              инструкцию вашей модели).<br />
+  
+              В приложении выберите Добавить устройство → Кондиционер.<br />
+  
+              Выберите свою сеть Wi-Fi (2,4 ГГц), введите пароль и дождитесь
+              окончания синхронизации.<br />
+  
+              Что можно делать через LG ThinQ:<br />
+              Включать и выключать кондиционер.<br />
+  
+              Менять режимы (охлаждение, обогрев, осушение, вентиляция).<br />
+  
+              Настраивать температуру и скорость вентилятора.<br />
+  
+              Запускать таймеры и расписания.<br />
+  
+              Получать уведомления о состоянии фильтров и ошибках.<br />
+  
+              Совет LG: Для стабильного соединения убедитесь, что в месте
+              установки кондиционера сильный сигнал Wi-Fi.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как работает функция самоочистки?
+            </div>
+            <div class="faq-answer">
+              Функция самоочистки в кондиционерах LG предназначена для
+              предотвращения образования плесени, неприятных запахов и накопления
+              бактерий на внутреннем блоке.<br />
+              Принцип работы:<br />
+              После выключения охлаждения кондиционер продолжает прогонять воздух
+              через теплообменник.<br />
+  
+              Вентилятор работает несколько минут (или дольше, в зависимости от
+              модели), просушивая внутренние поверхности.<br />
+  
+              Это удаляет остатки влаги, которые могли бы стать средой для
+              размножения бактерий и плесени.<br />
+  
+              Преимущества самоочистки:<br />
+              Чистый и свежий воздух без затхлости.<br />
+  
+              Снижение риска аллергических реакций.<br />
+  
+              Продление срока службы кондиционера.<br />
+  
+              Совет LG: Используйте функцию самоочистки регулярно, особенно в
+              сезоны с высокой влажностью. Также не забывайте периодически чистить
+              фильтры для максимальной эффективности.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какой уровень шума у внутренних блоков?
+            </div>
+            <div class="faq-answer">
+              Уровень шума внутренних блоков кондиционеров LG зависит от модели,
+              режима работы и мощности.<br />
+              В тихом режиме современные модели LG работают с уровнем шума от
+              19–21 дБ — это тише, чем шёпот, и практически не слышно в ночное
+              время.<br />
+  
+              В стандартном режиме охлаждения или обогрева шум обычно составляет
+              24–35 дБ — сравнимо с тихим разговором или шелестом листвы.<br />
+  
+              В максимальном режиме (турбо) уровень шума может достигать 40–45 дБ,
+              что соответствует уровню работы настольного вентилятора.<br />
+  
+              Совет LG: Если для вас критична минимальная громкость, выбирайте
+              модели с расширенным ночным или «тихим» режимом — они поддерживают
+              комфортную температуру, оставаясь почти бесшумными.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как часто нужно чистить фильтры?
+            </div>
+            <div class="faq-answer">
+              Чистка фильтров — важная процедура для поддержания эффективности
+              работы кондиционера LG и качества воздуха в помещении.<br />
+              Основные воздушные фильтры (сетчатые) рекомендуется чистить каждые
+              2–4 недели в сезон активного использования. Если в помещении много
+              пыли или есть домашние животные — лучше чаще.<br />
+  
+              Фильтры тонкой очистки (Plasmaster, антибактериальные,
+              дезодорирующие) обычно обслуживаются реже — раз в 3–6 месяцев или по
+              мере загрязнения.<br />
+  
+              Моющиеся фильтры после промывки нужно полностью высушить перед
+              установкой, чтобы избежать появления запаха и плесени.<br />
+  
+              Что будет, если не чистить фильтры:<br />
+              Снижение эффективности охлаждения или обогрева.<br />
+  
+              Повышенное энергопотребление.<br />
+  
+              Риск неприятных запахов и распространения пыли в помещении.<br />
+  
+              Совет LG: В некоторых моделях LG есть индикатор загрязнения фильтра
+              — он подскажет, когда пора очистить элемент.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что означает ошибка CH 38?
+            </div>
+            <div class="faq-answer">
+              Ошибка CH 38 в кондиционерах LG указывает на утечку хладагента
+              (фреона) или его недостаточное количество в системе. Это приводит к
+              тому, что кондиционер не может эффективно охлаждать или обогревать
+              помещение.<br />
+              Возможные причины:<br />
+              Мелкая или крупная утечка фреона из трубопроводов или соединений.<br />
+  
+              Механическое повреждение теплообменника.<br />
+  
+              Неправильная заправка хладагентом при установке или ремонте.<br />
+  
+              Что делать:<br />
+              Выключите кондиционер и не используйте его до устранения
+              неисправности.<br />
+  
+              Обратитесь в авторизованный сервис LG для диагностики. Специалист
+              проверит систему на герметичность, устранит утечку и дозаправит
+              фреоном.<br />
+  
+              После ремонта проведите тест работы в разных режимах, чтобы
+              убедиться, что ошибка не появляется снова.<br />
+  
+              Важно: Эксплуатация кондиционера с утечкой фреона может привести к
+              перегрузке компрессора и его выходу из строя.<br />
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие модели подходят для установки в спальне?
+            </div>
+            <div class="faq-answer">
+              Для спальни лучше всего выбирать кондиционеры LG, которые
+              обеспечивают тихую работу, стабильную температуру и дополнительные
+              функции для комфортного сна.<br />
+              На что обратить внимание:<br />
+              Низкий уровень шума — в тихом режиме современные модели LG работают
+              от 19–21 дБ, что тише шёпота.<br />
+  
+              Режим «Сон» или «Тихий» — автоматически снижает шум и поддерживает
+              комфортную температуру ночью.<br />
+  
+              Инверторный компрессор — обеспечивает плавную работу без резких
+              перепадов температуры и громких включений.<br />
+  
+              Функции очистки воздуха — Plasmaster Ionizer+, многоступенчатая
+              фильтрация, чтобы воздух был свежим и чистым.<br />
+  
+              Примеры серий LG, подходящих для спальни:<br />
+              LG Artcool Gallery — стильный дизайн и тихая работа.<br />
+  
+              LG Dual Inverter — высокая энергоэффективность, минимальный шум,
+              точный контроль температуры.<br />
+  
+              LG Deluxe — расширенные функции очистки и комфорта.<br />
+  
+              Совет LG: При выборе учитывайте площадь спальни и подбирайте
+              мощность с запасом 10–15%, чтобы кондиционер работал тише и
+              экономичнее.<br />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="website">
+          <h2>Сайт</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              У меня уже есть аккаунт LG на сайте другой страны, и теперь я не
+              могу зарегистрироваться войти в аккаунт с той же почтой на этом
+              сайте. Почему так происходит?
+            </div>
+            <div class="faq-answer">
+              Если ваша почта уже использовалась для аккаунта на сайте LG другой
+              страны, то нужно либо удалить тот аккаунт, либо выбрать другую
+              свободную почту для регистрации
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как удалить аккаунт?
+            </div>
+            <div class="faq-answer">
+              1.Перейдите по ссылке:
+              <a href="https://kz.lgaccount.com/member/edit_info"
+                >https://kz.lgaccount.com/member/edit_info</a
+              >
+              <br />
+  
+              2.В правом верхнем углу выберите регион того сайта, где вы
+              регистрировались. <br />
+  
+              3.Войдите в свой аккаунт (обязательно примите все условия). <br />
+  
+              4.Откройте раздел «Управление учетной записью» → «Удалить учетную
+              запись». <br />
+  
+              5.Ставьте галочки, соглашайтесь с условиями и проходите следующие
+              шаги <br />
+  
+              Ваш аккаунт будет удален после всех вышеперечисленных этапов
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="service">
+          <h2>Сервис</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Куда обратиться за консультацией и ремонтом техники LG?
+            </div>
+            <div class="faq-answer">
+              В Авторизованный Сервисный Центр в Вашем городе, либо по короткому
+              номеру 2255 (бесплатно с любого мобильного оператора Республики
+              Казахстан). Адрес ближайшего сервисного центра указаны на сайте
+              <a
+                href="https://www.lg.com/kz/support/contact-us/locate-repair-center/"
+                >https://www.lg.com/kz/support/contact-us/locate-repair-center/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какой срок гарантии на технику LG?
+            </div>
+            <div class="faq-answer">
+              Гарантийный период составляет 12 месяцев с момента покупки.
+              Подробнее по ссылке
+              <a href="https://www.lg.com/kz/support/warranty-terms/"
+                >https://www.lg.com/kz/support/warranty-terms/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие документы необходимы для обращения в Сервисный Центр в
+              гарантийный период?
+            </div>
+            <div class="faq-answer">
+              Для того чтобы воспользоваться гарантийный сервисным обслуживанием
+              необходим любой из перечисленных документов: заполненный гарантийный
+              талон (заполняется продавцом) либо чек выданный продавцом
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что делать, если продавец не заполнил гарантийный талон?
+            </div>
+            <div class="faq-answer">
+              В случае, если Ваш гарантийный талон не заполнен, повода для
+              беспокойства нет, нам достаточно чека для того чтобы, при
+              необходимости, обслужить Вашу технику по Гарантии
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Мой холодильник, стиральная машина, телевизор или кондиционер
+              работает не корректно, мне нужно самому везти его в ближайший
+              сервисный центр?
+            </div>
+            <div class="faq-answer">
+              Для начала, обратитесь в нашу службу поддержки. Наши специалисты
+              дадут ценные рекомендации, и в случае необходимости зарегистрируют
+              заявку на ремонт. Наши специалисты приедут к Вам, и проведут
+              обслуживание на месте
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              У меня закончился гарантийный период, но моя техника работает
+              некорректно, какая стоимость негарантийного обслуживания?
+            </div>
+            <div class="faq-answer">
+              Мы собрали для Вас ориентировочные стоимость на большинство услуг
+              Авторизованных Сервисных Центров на странице
+              <a href="https://www.lg.com/kz/support/flat-rate-repair/"
+                >https://www.lg.com/kz/support/flat-rate-repair/</a
+              >
+              . Для получения более точной стоимости обслуживания, пожалуйста
+              обратитесь в официальный Авторизованный Сервисный Центр в Вашем
+              городе
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Какие дополнительные преимущества у официальной Сервисной службы LG?
+            </div>
+            <div class="faq-answer">
+              Мы предоставляем следующие услуги: <br />
+              - Продление бесплатного сервисного обслуживания -
+              <a href="https://www.lg.com/kz/lg-trust/"
+                >https://www.lg.com/kz/lg-trust/</a
+              >
+              <br />
+              - Уход и чистка техники -
+              <a
+                href="https://www.lg.com/kz/support/product-support/appliances-cleaning/"
+                >https://www.lg.com/kz/support/product-support/appliances-cleaning/</a
+              >
+              <br />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="smarttv">
+          <h2>Смарт ТВ</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Что такое LG Smart TV?
+            </div>
+            <div class="faq-answer">
+              LG Smart TV — это телевизор с доступом в интернет и
+              предустановленной платформой webOS, которая позволяет смотреть
+              онлайн-контент, использовать приложения, стриминговые сервисы,
+              управлять голосом и подключать внешние устройства
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Чем отличается webOS от других платформ?
+            </div>
+            <div class="faq-answer">
+              webOS — фирменная система LG с простым и интуитивным интерфейсом.
+              Она поддерживает: Магазин приложений LG Content Store Голосовое
+              управление через LG ThinQ AI Удобное меню с быстрым доступом к
+              контенту
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Нужен ли интернет для Smart TV?
+            </div>
+            <div class="faq-answer">
+              Да, для работы приложений и онлайн-сервисов требуется подключение к
+              Wi-Fi или кабелю Ethernet. Без интернета телевизор можно
+              использовать как обычный (эфирное, спутниковое или кабельное ТВ,
+              HDMI-подключения)
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли устанавливать приложения?
+            </div>
+            <div class="faq-answer">
+              Да, приложения скачиваются через LG Content Store. Доступны большое
+              количество популярных сервисов
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживает ли LG Smart TV управление голосом?
+            </div>
+            <div class="faq-answer">
+              Да, в большинстве моделей LG Smart TV поддерживается управление
+              голосом — через приложение LG ThinQ AI и с помощью пульта Magic
+              Remote. <br />
+              *Функция голосового управления доступна на телевизорах LG Smart TV,
+              выпущенных начиная с 2013 года. На моделях без Smart-функций
+              поддержка голосового управления отсутствует
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли подключить смартфон или ноутбук?
+            </div>
+            <div class="faq-answer">
+              Да, телевизор поддерживает: AirPlay 2 (для iPhone, iPad, Mac) Screen
+              Share / Miracast (для Android и Windows) Bluetooth для
+              аудио-устройств
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Поддерживает ли LG Smart TV игры?
+            </div>
+            <div class="faq-answer">
+              Да, в LG Content Store доступны игры, а также телевизоры оснащены
+              HDMI-разъёмом для подключения консолей
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Можно ли управлять телевизором с телефона?
+            </div>
+            <div class="faq-answer">
+              Да, с помощью приложения LG ThinQ можно управлять каналами,
+              громкостью, входами и даже использовать смартфон как пульт
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="howto">
+          <h2>Как выбрать технику</h2>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать стиральную машину?
+            </div>
+            <div class="faq-answer">
+              При выборе стиральной машины стоит учитывать несколько ключевых
+              критериев: <br />
+  
+              Тип загрузки: существует фронтальная и вертикальная загрузка.
+              Фронтальная удобна для встраивания, вертикальная — для небольших
+              помещений<br />
+  
+              Вместимость: для одного-двух человек подойдут компактные модели на
+              4–6 кг, для семьи — машины с барабаном от 7–9 кг и более<br />
+  
+              Размеры и место установки: убедитесь, что выбранная модель
+              поместится на выделенном для неё пространстве<br />
+  
+              Класс энергопотребления: выбирайте модели с маркировкой не ниже А
+              для экономии электроэнергии и воды<br />
+  
+              Скорость отжима: оптимально иметь регулировку, а стандартом
+              считаются 1000–1200 оборотов в минуту для бытовых нужд<br />
+  
+              Программы стирки: базовые режимы, а также деликатная, быстрая и
+              экономичная стирка — залог универсальности. Не переплачивайте за
+              лишние опции<br />
+  
+              Дополнительные функции: полезны защита от протечек, блокировка от
+              детей, отложенный старт, индикация ошибок и режимы паровой стирки<br />
+  
+              Двигатель: инверторные моторы работают тише и служат дольше.<br />
+  
+              Выбирайте технику, которая соответствует вашим потребностям,
+              габаритам вашего помещения и бюджету. Обязательно проверьте качество
+              сборки и наличие сервисных центров. Подробнее о том как выбрать
+              стиральную машину можете изучить в статье <br />
+              <a
+                href="https://www.lg.com/kz/lg-magazine/which-washing-machine-to-buy/"
+                >https://www.lg.com/kz/lg-magazine/which-washing-machine-to-buy/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать холодильник?
+            </div>
+            <div class="faq-answer">
+              Для правильного выбора холодильника следует ориентироваться на
+              несколько основных критериев: <br />
+  
+              Размеры и объем: Определите место для установки и замерьте
+              пространство. Для расчёта объёма используйте правило: 120 литров на
+              1 человека + по 60 литров на каждого дополнительного члена семьи.
+              Для семьи из трёх человек удобно выбирать холодильник с объёмом
+              около 250 литров
+              <br />
+              Тип холодильника: Однокамерный подойдёт для дачи или офиса,
+              двухкамерный (с верхней или нижней морозильной камерой) — для семьи
+              от 2 до 4 человек. Многокамерные и модели French Door или
+              Side-by-Side — для больших семей и просторных кухонь.
+              <br />
+              Компрессор: Инверторный компрессор работает тише, экономит
+              электроэнергию и реже ломается, хотя стоит дороже. Линейный
+              компрессор дешевле, но быстрее изнашивается.
+              <br />
+              Система разморозки: Есть капельная (требует разморозки вручную) и No
+              Frost (автоматическая, без наледи) — предпочтительна для удобства
+              эксплуатации.
+              <br />
+              Энергопотребление и уровень шума: Выбирайте холодильник с классом
+              энергопотребления А и ниже 40 дБ шума для комфорта дома.
+              <br />
+              Дополнительные функции: Антибактериальное покрытие, режимы
+              суперзаморозки, зона свежести, сенсорное управление, возможность
+              удалённого управления через Wi-Fi — выбирайте по необходимости и
+              бюджету.
+              <br />
+              Дизайн и удобство: Учитывайте стиль кухни и удобство организации
+              пространства внутри — количество полок, ящиков, освещение.
+              <br />
+              Эти рекомендации помогут подобрать холодильник, который будет
+              экономичным, вместительным и удобным в использовании для вашей
+              семьи. Подробнее о том как выбрать холодильник можете узнать в
+              статье <br />
+              <a href="https://www.lg.com/kz/lg-magazine/kak-vibrat-holodilnik/"
+                >https://www.lg.com/kz/lg-magazine/kak-vibrat-holodilnik/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать телевизор?
+            </div>
+            <div class="faq-answer">
+              При выборе телевизора важно учитывать несколько ключевых параметров:
+              <br />
+              Размер экрана: Выбирайте диагональ в зависимости от комнаты и
+              расстояния просмотра. Для большинства помещений подходят модели от
+              43 до 55 дюймов, а для больших гостиных — 65 дюймов и больше.
+              <br />
+              Тип дисплея: OLED обеспечивает глубокие черные и высокую
+              контрастность, идеально подходит для фильмов. NanoCell и QLED
+              предлагают яркие насыщенные цвета при более доступной цене.
+              <br />
+              Разрешение: В 2025 году стандартом считается 4K (3840×2160
+              пикселей), обеспечивающий четкость и детализацию изображения. Важна
+              поддержка HDR (Dolby Vision, HDR10) для улучшения цветопередачи.
+              <br />
+              Частота обновления: Чем выше (до 100–120 Гц), тем плавнее картинка,
+              что важно для игр и динамичных сцен.
+              <br />
+              Smart TV и операционная система: LG использует платформу webOS,
+              которая обеспечивает удобный доступ к популярным стриминговым
+              сервисам, голосовое управление и интеграцию с умным домом.
+              <br />
+              Производительность: Мощный процессор (α9, α7) и достаточно
+              оперативной памяти обеспечивают быструю работу интерфейса и
+              улучшение качества изображения.
+              <br />
+              Дополнительные функции: Игровые режимы, поддержка HDMI 2.1, объёмный
+              звук Dolby Atmos и тонкий дизайн дополняют комфорт использования.
+              <br />
+              Выбирайте модель с учётом размера комнаты, бюджета и задач — будь то
+              фильмы, игры или повседневное использование. LG предлагает широкий
+              спектр моделей от доступных до премиальных, отвечающих разным
+              потребностям. Подробнее про выбор телевизора можно изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/kak-vibrat-televizor-v-sootvetstvii-so-svoimi-potrebnostyami-i-budzhetom/"
+                >https://www.lg.com/kz/lg-magazine/kak-vibrat-televizor-v-sootvetstvii-so-svoimi-potrebnostyami-i-budzhetom/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать пылесос для дома?
+            </div>
+            <div class="faq-answer">
+              При выборе пылесоса учитывайте следующие основные моменты:
+              <br />
+              Тип пылесоса: традиционные (циклонные, с мешком), вертикальные,
+              беспроводные и робот-пылесосы. Выбор зависит от размера жилья,
+              удобства хранения и потребностей в уборке.
+              <br />
+              Объем пылесборника: для больших площадей лучше выбирать модели с
+              большим контейнером (0,8 л и выше), чтобы не очищать часто. Мелкие
+              контейнеры удобны для небольшой квартиры, но требуют частой очистки.
+              <br />
+              Мощность всасывания: не путать с потребляемой мощностью. От нее
+              зависит эффективность уборки, особенно мелкого и крупного мусора.
+              <br />
+              Система фильтрации: HEPA-фильтр обязателен для аллергиков и семей с
+              детьми, задерживает мельчайшие частицы пыли и аллергенов. Система
+              должна быть многоступенчатой и фильтры легко чиститься или
+              заменяться.
+              <br />
+              Вес и эргономика: лёгкие и удобные пылесосы проще использовать,
+              особенно если есть ступеньки или нужно часто переносить устройство.
+              Удобные рукоятки и управляемость облегчают уборку.
+              <br />
+              Автономность (для беспроводных): время работы на одном заряде должно
+              соответствовать размеру помещения. 20–30 минут подходят для
+              небольшой квартиры, 40–60 минут — для больших площадей.
+              <br />
+              Наличие и разнообразие насадок: турбощетка для шерсти животных,
+              щелевая насадка для углов, насадка для мебели и другая
+              специализированная комплектация делают пылесос универсальнее.
+              <br />
+              Дополнительные функции: моющие режимы, аквафильтр для влажной
+              уборки, подсветка зоны уборки, защита от аллергии, тихий режим,
+              автоматическая выгрузка мусора у роботов-пылесосов.
+              <br />
+              Шнур и радиус действия (для сетевых моделей): длина шнура должна
+              позволять убирать помещение без частого переподключения.
+              <br />
+              Правильный выбор зависит от ваших индивидуальных потребностей, типа
+              пола, наличия домашних животных и бюджета. Например, для ковров
+              лучше подходят модели с турбощетками и мощным всасыванием, для
+              маленькой квартиры — компактные вертикальные или беспроводные
+              пылесосы. Для аллергиков оптимальны пылесосы с HEPA-фильтрами и
+              аквафильтрами.
+              <br />
+              Такой подход обеспечит удобство использования и высокую
+              эффективность уборки в доме. Подробнее можно изучить в статье
+              <a href="https://www.lg.com/kz/lg-magazine/kakoj-pylesos-vybrat/"
+                >https://www.lg.com/kz/lg-magazine/kakoj-pylesos-vybrat/</a
+              >
+              или
+              <a href="https://www.lg.com/kz/lg-magazine/kak-vibrat-pilesos/"
+                >https://www.lg.com/kz/lg-magazine/kak-vibrat-pilesos/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать микроволновую печь?
+            </div>
+            <div class="faq-answer">
+              При выборе микроволновой печи нужно учитывать несколько ключевых
+              параметров, которые помогут подобрать технику под ваши задачи и
+              удобство использования:
+              <br />
+              Тип микроволновой печи<br />
+              Соло — базовая модель для разогрева и разморозки, подходит для
+              простых блюд.<br />
+              Микроволны + гриль — добавляет возможность поджаривания мяса, рыбы и
+              овощей с равномерной корочкой. Грили бывают ТЭН и кварцевые,
+              последние более экономичны и легки в уходе.<br />
+              Микроволны + гриль + конвекция — для полноценного приготовления и
+              выпечки с равномерным прогревом продуктов<br />
+  
+              Мощность<br />
+              Чем выше мощность, тем быстрее и равномернее готовится пища.
+              Рекомендуется выбирать микроволновку с мощностью от 800 Вт для
+              экономии времени<br />
+  
+              Объем камеры<br />
+              Объем зависит от потребностей семьи: маленький — для одного или
+              двоих человек, средний и большой — для больших семей или активного
+              приготовления<br />
+  
+              Управление<br />
+              Механическое управление — простое и привычное.<br />
+              Сенсорное — более современное, с расширенными функциями и удобным
+              интерфейсом<br />
+  
+              Особенности и дополнительные функции<br />
+              Присутствие биокерамического покрытия или функции самоочистки
+              помогает упростить уход за печью.<br />
+              Некоторые модели оснащены специальными режимами приготовления,
+              отложенным стартом, таймером, автоматическими программами, Wi-Fi
+              управлением.<br />
+              Важным аспектом является возможность установки встроенной модели для
+              экономии места и поддержания стиля кухни<br />
+  
+              Форма и наличие поворотного стола<br />
+              Поворотный стол обеспечивает равномерность прогрева, но есть модели
+              без стола, позволяющие использовать квадратную посуду и экономить
+              энергию.<br />
+  
+              Таким образом, при выборе микроволновой печи следует решить, для
+              каких задач она нужна (разогрев, приготовление, выпечка), учесть
+              размеры и мощность, предпочитаемый тип управления и дополнительные
+              удобства для ухода и работы. Подробнее вы можете изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/vybirayem-mikrovolnovuyu-pech/"
+                >https://www.lg.com/kz/lg-magazine/vybirayem-mikrovolnovuyu-pech/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать сушильную машину?
+            </div>
+            <div class="faq-answer">
+              При выборе сушильной машины важно учитывать несколько основных
+              параметров, чтобы техника максимально соответствовала вашим
+              потребностям: <br />
+  
+              Объем барабана<br />
+              Рекомендуется выбирать сушильную машину с вместимостью барабана,
+              равной или превышающей объем стиральной машины. Стандартно для дома
+              подходят модели с вместимостью около 7-9 кг белья, что удобно для
+              одновременной стирки и сушки<br />
+  
+              Тип сушки и класс конденсации<br />
+              Сушильные машины бывают с тепловым насосом и конденсационного типа.
+              Модели с тепловым насосом более энергоэффективны и экономичны. Класс
+              эффективности конденсации А — лучший, он означает, что вещи после
+              сушки остаются практически сухими (влага менее 10%)<br />
+  
+              Функции и режимы сушки<br />
+              Современные модели предлагают разные программы: для хлопка,
+              синтетики, деликатных тканей, шерсти, быстрое высушивание, режим
+              «под утюг», освежение паром, сушка обуви и др. Наличие датчика
+              влажности позволяет автоматически выбирать оптимальное время сушки и
+              предотвращать пересушивание<br />
+  
+              Энергоэффективность и уровень шума<br />
+              Машины с классом энергоэффективности А++ и А+++ экономят
+              электроэнергию. Рабочий шум качественной сушилки обычно около 60 дБ
+              — достаточно тихо для домашнего использования<br />
+  
+              Размеры и компактность<br />
+              Учтите габариты техники и выбирайте подходящую модель по ширине,
+              высоте и глубине для установки в ваше помещение<br />
+  
+              Такой подход позволит подобрать сушильную машину с оптимальным
+              объемом, эффективностью, набором нужных функций и подходящими
+              габаритами, а также сэкономить электроэнергию и обеспечить
+              качественный уход за одеждой. Подробнее вы можете изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/kak-podobrat-sushilnui-mashinu/"
+                >https://www.lg.com/kz/lg-magazine/kak-podobrat-sushilnui-mashinu/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать саундбар?
+            </div>
+            <div class="faq-answer">
+              При выборе саундбара для дома стоит учитывать несколько ключевых
+              параметров, которые помогут подобрать оптимальное устройство для
+              улучшения звучания телевизора и создания атмосферы домашнего
+              кинотеатра: <br />
+  
+              Мощность и площадь помещения<br />
+              Для небольших комнат до 20 кв.м достаточно модели мощностью 100-150
+              Вт. Для больших гостиных выбирайте саундбары с мощностью 200 Вт и
+              выше, чтобы звук был насыщенным и громким<br />
+  
+              Количество каналов и конфигурация<br />
+              Популярные модели имеют конфигурацию 2.0 (два динамика) или 2.1 (два
+              динамика плюс сабвуфер). Для объёмного звука существуют системы 3.1,
+              5.1 и даже 5.1.2 с поддержкой Dolby Atmos, создающие эффект
+              присутствия за счет звуков с разных сторон<br />
+  
+              Поддержка аудиоформатов<br />
+              Хороший саундбар поддерживает современные форматы Dolby Digital,
+              DTS, а также Dolby Atmos для объемного звучания. Это важно для
+              качественного воспроизведения фильмов и музыки<br />
+  
+              Подключение и совместимость<br />
+              Обратите внимание на наличие HDMI ARC, Bluetooth, оптического входа,
+              Wi-Fi и возможность подключения через смартфоны и другие устройства.
+              Современные саундбары часто имеют голосовое управление и поддержку
+              популярных голосовых ассистентов<br />
+  
+              Дополнительные функции<br />
+              Полезны режимы автоматической калибровки звука под акустику комнаты,
+              режимы для игр, управление через приложение и пульт. Наличие
+              сабвуфера особенно важно для глубоких басов и динамичности звука<br />
+  
+              Размер и дизайн<br />
+              Саундбар должен гармонично вписываться под телевизор и в интерьер
+              комнаты. Модели могут крепиться на стену или ставиться на тумбу.
+              Корпус из качественных материалов продлевает срок эксплуатации.<br />
+  
+              Такой подход обеспечит выбор саундбара, который будет подходить по
+              размеру помещения, качеству звука и современным функциям, создавая
+              комфортный и мощный аудиоэффект в доме. Подробнее вы можете изучить
+              в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/kak-vibrat-akusticheskui-sistemu-dlya-doma/"
+                >https://www.lg.com/kz/lg-magazine/kak-vibrat-akusticheskui-sistemu-dlya-doma/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать игровой монитор?
+            </div>
+            <div class="faq-answer">
+              При выборе игрового монитора для киберспорта и динамичных игр важно
+              обращать внимание на ключевые характеристики, обеспечивающие плавное
+              и четкое изображение для быстрой реакции: <br />
+  
+              Частота обновления экрана<br />
+              Чем выше, тем лучше. Для киберспорта рекомендуется монитор с
+              частотой как минимум 144 Гц, а оптимально — 240 Гц и выше (до
+              360–540 Гц) для максимально плавной картинки и быстрой реакции на
+              происходящее<br />
+  
+              Время отклика матрицы<br />
+              Низкое время отклика (1 мс или меньше) минимизирует размытость
+              движущихся объектов. Для быстрых игр важна матрица TN или
+              современные IPS-модели с похожим временем отклика<br />
+  
+              Тип матрицы<br />
+              TN — обеспечивает очень быстрый отклик и высокую частоту, но углы
+              обзора и цветопередача хуже.<br />
+              IPS — лучше цветопередача и углы обзора, современные IPS-модели
+              могут иметь 1 мс отклика и высокую частоту обновления, но стоят
+              дороже<br />
+  
+              Разрешение и размер экрана<br />
+              Популярный размер — 24-27 дюймов. Разрешение Full HD достаточно для
+              большинства киберспортивных игр, но доступны и модели с UHD 4K для
+              более детализированной картинки<br />
+  
+              Адаптивная синхронизация<br />
+              Поддержка технологий AMD FreeSync и NVIDIA G-Sync обеспечивает
+              сглаживание кадров и отсутствие разрывов изображения, повышая
+              комфорт игры<br />
+  
+              Дополнительные функции<br />
+              Технология плавного подсветки без мерцания снижает усталость
+              глаз.<br />
+              HDR улучшает качество картинки и реалистичность цветов.<br />
+              Наэкранный прицел и режимы оптимизации под игры помогают повысить
+              точность и удобство<br />
+  
+              Эргономика<br />
+              Регулируемая подставка позволяет настроить оптимальный угол и высоту
+              для комфортной игры.<br />
+  
+              Таким образом, выбирая игровой монитор, нужно искать высокую частоту
+              обновления (от 144 Гц), низкое время отклика (1 мс), поддержку
+              адаптивной синхронизации и удобную эргономику, учитывая предпочтения
+              по размеру и типу матрицы. Это обеспечит комфортный и эффективный
+              игровой процесс в киберспорте. Подробнее вы можете изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/na-chto-obratit-vnimanie-pri-vybore-monitora-dlya-kibersporta/"
+                >https://www.lg.com/kz/lg-magazine/na-chto-obratit-vnimanie-pri-vybore-monitora-dlya-kibersporta/</a
+              >
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать кондиционер?
+            </div>
+            <div class="faq-answer">
+              Выбор кондиционера зависит от нескольких важных факторов, чтобы
+              обеспечить комфорт и экономичное использование: <br />
+  
+              Площадь и объем помещения<br />
+              Основной критерий — мощность охлаждения, которая должна
+              соответствовать площади комнаты. Обычно на 10 м² требуется 1 кВт
+              мощности при высоте потолков около 2,8-3 м. Например, для комнаты 25
+              м² нужна модель мощностью около 2,5 кВт. При этом важно учитывать
+              направление окон (солнечная сторона увеличивает теплоприток), высоту
+              потолков и количество электроприборов и людей в помещении.
+              <br />
+              Тип компрессора<br />
+              Инверторные кондиционеры регулируют мощность компрессора, экономят
+              электроэнергию и обеспечивают плавное поддержание температуры без
+              сильных перепадов. Классические компрессоры включают и выключают
+              устройство полностью, что менее комфортно и энергозатратно.
+              <br />
+              Уровень шума<br />
+              Для жилых помещений важен низкий уровень шума внутреннего блока —
+              желательно не выше 30-40 дБ, особенно если кондиционер будет
+              работать ночью.
+              <br />
+              Функциональность и дополнительные возможности<br />
+              Комфорт повышают функции обогрева, очистки воздуха, ионизации,
+              увлажнения и осушения. Также полезными являются автоматические
+              режимы, управление через смартфон и таймер.
+              <br />
+              Энергоэффективность<br />
+              Обратите внимание на класс энергоэффективности — модели с
+              инверторным типом обычно имеют класс A++ и выше, что снижает затраты
+              на электроэнергию.
+              <br />
+              Габариты и дизайн<br />
+              Кондиционер должен гармонично вписываться в интерьер и
+              соответствовать размеру помещения.
+              <br />
+              Таким образом, рекомендуют выбирать кондиционер, исходя из
+              правильного расчета мощности для конкретной комнаты, предпочтения
+              инверторной технологии, минимума шума, наличия полезных
+              дополнительных функций и энергоэффективности для долгосрочного
+              комфорта и экономии. Подробнее об этом можете изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/konditcioner-lg-dualcool/"
+                >https://www.lg.com/kz/lg-magazine/konditcioner-lg-dualcool/</a
+              >
+            </div>
+          </div>  
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Как выбрать аудиосистему для дома и вечеринок?
+            </div>
+            <div class="faq-answer">
+              Выбор аудиосистемы зависит от целей использования, размеров
+              помещения и желаемого звукового эффекта. Основные критерии выбора:
+              <br />
+  
+              Мощность и площадь помещения<br />
+              Учитывайте мощность системы в зависимости от размера комнаты. Для
+              комнаты около 20 м² достаточно мощности 60-80 Вт. Для вечеринок на
+              открытом воздухе или больших площадях нужна мощная аудиосистема с
+              сабвуфером для глубоких басов и высокой громкости
+              <br />
+              Тип акустической системы<br />
+              Компактные домашние системы подходят для фонового прослушивания
+              музыки и небольших комнат.<br />
+              Мощные многоканальные системы с сабвуферами создают качественный бас
+              и объемный звук, подходят для вечеринок и домашних кинотеатров<br />
+  
+              Диапазон частот<br />
+              Широкий частотный диапазон (около 20–35 000 Гц) обеспечивает богатое
+              и чистое звучание от глубоких басов до высоких частот<br />
+  
+              Чувствительность и сопротивление<br />
+              Параметры чувствительности (от 75 дБ и выше) и сопротивления влияют
+              на громкость и совместимость с усилителем<br />
+  
+              Функциональность и возможности подключения<br />
+              Важно наличие Bluetooth, Wi-Fi, NFC и других современных способов
+              беспроводного подключения. Возможность управлять системой с телефона
+              или пульта повышает удобство. Некоторые модели поддерживают функцию
+              караоке, работу с микрофонами и подсветку для создания атмосферы
+              вечеринки
+              <br />
+              Дизайн и габариты<br />
+              Аудиосистема должна гармонично вписываться в интерьер дома или
+              площадки для мероприятий. Компактные модели легче размещать, крупные
+              — дают более мощный звук<br />
+  
+              Дополнительные функции<br />
+              Встроенные усилители, поддержка многозонного звучания, эквалайзеры,
+              автоматическая настройка звука и защита от перегрузок делают систему
+              практичнее и надежнее.<br />
+  
+              Такой подход позволяет выбрать аудиосистему, которая будет отвечать
+              требованиям качества, мощности и удобства, создавая прекрасное
+              звуковое сопровождение для дома и вечеринок. Подробнее можете
+              изучить в статье
+              <a
+                href="https://www.lg.com/kz/lg-magazine/kak-vybrat-audiosistemu-dlya-doma-i-vecherinok/"
+                >https://www.lg.com/kz/lg-magazine/kak-vybrat-audiosistemu-dlya-doma-i-vecherinok/</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="form">
+          <h2>Остались вопросы?</h2>
+          <div class="faq-item">
+            <div class="faq-question">Как с вами связаться?</div>
+            <div class="faq-answer">
+              Вы можете позвонить нам по телефону, написать в онлайн-чат или
+              оставить заявку на обратный звонок. Мы ответим в течение 15 минут.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Accordion Layout -->
+      <div class="mobile-accordion-wrapper" id="mobileAccordion"></div>
+    </div>
+  </div>
+
+  <script>
+    const contentData = {
+      tech: {
+        title: "Оплата и рассрочка",
+        faqs: [
+          {
+            q: "Какие способы оплаты доступны на сайте LG Казахстан?",
+            a: "Kaspi QR, Apple Pay, банковские карты, рассрочки",
+          },
+          {
+            q: "Можно ли оформить рассрочку? На каких условиях?",
+            a: 'До 24 месяцев — через Halyk Bank, Freedom Credit',
+          },
+          {
+            q: "Нужно ли открывать новую карту для рассрочки?",
+            a: "Да, если это требование банка — магазин не может изменить условия",
+          },
+          {
+            q: "Можно ли оформить цену со скидкой в рассрочку в Каспи приложении?",
+            a: "К сожалению, оформить покупку со скидкой в рассрочку нельзя. В магазине Kaspi можно выбрать продавца LG Electronics, однако на этот товар программы лояльности уже не распространяются.",
+          },
+          {
+            q: "Как осуществляется оплата банковскими картами?",
+            a: 'Оплата осуществляется через защищённую платёжную систему FreedomPay. Мы принимаем карты VISA и MasterCard\n<b>Как проходит оплата:</b>\n1.После оформления заказа вы попадёте на защищённую платёжную страницу.\n2.Введите данные карты: номер, имя владельца, срок действия и CVV/CVC-код (3 цифры с обратной стороны карты).\n3.Подтвердите оплату через SMS-код от вашего банка (3D Secure).\n <b>Возможные причины отказа: </b>\nБанковская карта не поддерживает проведение онлайн-операций\nНа счёте недостаточно средств\nУказаны некорректные реквизиты карты\nИстёк срок действия карты\nУстановлен лимит на операции в интернет-магазинах\n- Если возникли вопросы — свяжитесь с нашим колл-центром по номеру 2255 (бесплатно с мобильного). \n<b>Безопасность данных:</b>\nВаши персональные данные и данные карты передаются по зашифрованному каналу и не сохраняются на сайте. \n',
+          },
+          {
+            q: "Как узнать статус заказа при оформлении рассрочки или кредита?",
+            a: 'После успешного оформления рассрочки/кредита в интернет-магазине LG статус заказа можно проверить в личном кабинете в разделе <a href="https://gp1prod.lg.com/kz/my-account/order-list/">«Мои заказы»</a> или на странице <a href="https://www.lg.com/kz/support/order-support/track-my-order/">«Отследить мой заказ»</a>. Для получения статуса заказа нужно будет указать e-mail и номер Вашего заказа из письма, отправленного на почту указанную в заказе. Обновление информации может занять некоторое время. Обратите внимание на то, что одобрение происходит на стороне Банка, выбранного покупателем.',
+          },
+        ],
+      },
+      orders: {
+        title: "Гарантия",
+        faqs: [
+          {
+            q: "Какой срок гарантии на технику LG?",
+            a: "12 месяцев + до 10 лет на инверторные компрессоры и двигатели",
+          },
+          {
+            q: "Что входит в гарантийное обслуживание?",
+            a: "Бесплатный ремонт заводских дефектов, замена деталей в сервисных центрах LG",
+          },
+          {
+            q: "Распространяется ли гарантия на аксессуары?",
+            a: "Нет — на пульты, кабели, батареи и 3D-очки гарантия не распространяется",
+          },
+        ],
+      },
+      delivery: {
+        title: "Доставка",
+        faqs: [
+          {
+            q: "Сколько стоит доставка?",
+            a: "Стоимость доставки зависит от веса и габаритов товара, а также вашего местоположения. Точная стоимость рассчитывается при оформлении заказа.",
+          },
+        ],
+      },
+      payment: {
+        title: "Установка",
+        faqs: [
+          {
+            q: "Предоставляете ли вы услугу установки?",
+            a: "Да, мы предоставляем профессиональную установку и подключение техники. Стоимость услуги зависит от типа оборудования.",
+          },
+        ],
+      },
+      installation: {
+        title: "Заказы",
+        faqs: [
+          {
+            q: "Как отследить мой заказ?",
+            a: "После оформления заказа вы получите номер для отслеживания на email. Также вы можете проверить статус заказа в личном кабинете.",
+          },
+        ],
+      },
+      techn: {
+        title: "Техника LG",
+        faqs: [
+          {
+            q: "Какие преимущества техники LG?",
+            a: "Техника LG отличается высоким качеством, инновационными технологиями, энергоэффективностью и надежностью. Все устройства проходят строгий контроль качества.",
+          },
+        ],
+      },
+      website: {
+        title: "Сайт",
+        faqs: [
+          {
+            q: "Как зарегистрироваться на сайте?",
+            a: 'Нажмите на кнопку "Войти" в правом верхнем углу, затем выберите "Регистрация". Заполните необходимые данные и подтвердите email.',
+          },
+        ],
+      },
+      service: {
+        title: "Сервис",
+        faqs: [
+          {
+            q: "Где находятся сервисные центры LG?",
+            a: 'Сервисные центры LG расположены во всех крупных городах. Список адресов и контактов можно найти в разделе "Сервисные центры" на нашем сайте.',
+          },
+        ],
+      },
+      smarttv: {
+        title: "Смарт ТВ",
+        faqs: [
+          {
+            q: "Как подключить Smart TV к интернету?",
+            a: 'Вы можете подключить телевизор через Wi-Fi или кабель Ethernet. Зайдите в настройки, выберите "Сеть" и следуйте инструкциям на экране.',
+          },
+        ],
+      },
+      howto: {
+        title: "Как выбрать технику",
+        faqs: [
+          {
+            q: "Как выбрать холодильник?",
+            a: "При выборе холодильника учитывайте размер кухни, объем камер, энергопотребление и дополнительные функции. Наши консультанты помогут подобрать оптимальную модель.",
+          },
+        ],
+      },
+      form: {
+        title: "Остались вопросы?",
+        faqs: [
+          {
+            q: "Как с вами связаться?",
+            a: "Вы можете позвонить нам по телефону, написать в онлайн-чат или оставить заявку на обратный звонок. Мы ответим в течение 15 минут.",
+          },
+        ],
+        isForm: true,
+      },
+    };
+
+    function buildMobileAccordion() {
+      const wrapper = document.getElementById("mobileAccordion");
+      if (!wrapper) {
+        return;
+      }
+
+      let html = "";
+
+      Object.keys(contentData).forEach((key, idx) => {
+        const data = contentData[key];
+        const isActive = idx === 0 ? " active" : "";
+        const isFormItem = data.isForm ? " form-item" : "";
+
+        html += `
+        <div class="mobile-accordion-item${isFormItem}">
+          <div class="mobile-accordion-header${isActive}" onclick="toggleMobileAccordion(this)">
+            ${
+              data.isForm
+                ? `
+              <div class="form-title">${data.title}</div>
+              <div class="form-subtitle">Оставьте заявку, мы вам перезвоним</div>
+            `
+                : data.title
+            }
+          </div>
+          <div class="mobile-accordion-content${isActive}">
+            ${data.faqs
+              .map(
+                (faq) => `
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleMobileFaq(this)">${faq.q}</div>
+                <div class="faq-answer">${faq.a}</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      });
+
+      wrapper.innerHTML = html;
+    }
+
+    function toggleMobileAccordion(header) {
+      const content = header.nextElementSibling;
+      const wasActive = header.classList.contains("active");
+
+      document
+        .querySelectorAll(".mobile-accordion-header")
+        .forEach((h) => h.classList.remove("active"));
+      document
+        .querySelectorAll(".mobile-accordion-content")
+        .forEach((c) => c.classList.remove("active"));
+
+      if (!wasActive) {
+        header.classList.add("active");
+        content.classList.add("active");
+      }
+    }
+
+    function toggleMobileFaq(question) {
+      const answer = question.nextElementSibling;
+      const wasExpanded = question.classList.contains("expanded");
+
+      const container = question.closest(".mobile-accordion-content");
+      container.querySelectorAll(".faq-question").forEach((q) => {
+        q.classList.remove("expanded");
+        q.nextElementSibling.classList.remove("show");
+      });
+
+      if (!wasExpanded) {
+        question.classList.add("expanded");
+        answer.classList.add("show");
+      }
+    }
+
+    // Desktop functionality
+    document.querySelectorAll(".sidebar-item").forEach((item) => {
+      item.addEventListener("click", function () {
+        const tabId = this.getAttribute("data-tab");
+
+        document
+          .querySelectorAll(".sidebar-item")
+          .forEach((i) => i.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+
+        this.classList.add("active");
+        document.getElementById(tabId)?.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".faq-question").forEach((q) => {
+      q.addEventListener("click", function () {
+        const answer = this.nextElementSibling;
+        const wasExpanded = this.classList.contains("expanded");
+
+        const container = this.closest(".tab-content");
+        if (container) {
+          container.querySelectorAll(".faq-question").forEach((question) => {
+            question.classList.remove("expanded");
+            question.nextElementSibling?.classList.remove("show");
+          });
+        }
+
+        if (!wasExpanded) {
+          this.classList.add("expanded");
+          answer?.classList.add("show");
+        }
+      });
+    });
+
+    // Initialize on DOM ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("DOMContentLoaded fired");
+        buildMobileAccordion();
+      });
+    } else {
+      console.log("Document already loaded");
+      buildMobileAccordion();
+    }
+
+    // Also try after a delay
+    setTimeout(function () {
+      console.log("Timeout fired, trying to build accordion again");
+      buildMobileAccordion();
+    }, 1000);
+  </script>
+</div>
